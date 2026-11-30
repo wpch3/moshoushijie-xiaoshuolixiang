@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>《仙凡有别？——道不在题中》爽版重置 · 完整分镜工作台</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #2a2825;
+    --muted: #6f6a60;
+    --accent: #a67c3b;
+    --accent-soft: #f2ead9;
+    --ok: #2e7d52;
+    --ok-bg: #e7f4ec;
+    --wait: #9b6b1d;
+    --wait-bg: #fdf3df;
+    --border: #e5dfd2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #272b33 0%, #3d434f 100%);
+    color: #f7f4ec;
+    padding: 36px 24px 32px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  header h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: 1px; }
+  header p { margin: 0; color: #d6d1c6; font-size: 14px; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+  }
+  h2.section-title {
+    margin: 36px 0 16px;
+    font-size: 20px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .anchor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .anchor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .anchor-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #eee; }
+  .anchor-card .meta { padding: 12px 14px; font-size: 13px; }
+  .anchor-card .meta strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+  .panel-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 48px; }
+  .panel-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 780px) {
+    .panel-card { grid-template-columns: 1fr; }
+  }
+  .panel-visual {
+    background: #ece8df;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    min-height: 360px;
+  }
+  .panel-visual img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    cursor: zoom-in;
+  }
+  .placeholder {
+    padding: 24px; text-align: center; color: var(--muted); font-size: 13px;
+  }
+  .placeholder .big { font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .panel-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .panel-id { font-size: 18px; font-weight: 700; }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.wait { background: var(--wait-bg); color: var(--wait); }
+  .act-tag { font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 6px; font-weight: 600; }
+  .line { font-size: 14px; margin: 0; }
+  .line b { color: #3a352d; }
+  .cue {
+    background: #faf8f3;
+    border-left: 3px solid #d5c7ad;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(15,15,18,0.88);
+    z-index: 999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  #lightbox img { max-height: 94vh; max-width: 94vw; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>《仙凡有别？——这一世，我带小禾踏破南天》爽版重置工作台</h1>
+    <p>格局 B · 隐藏选项 D · 全程 100% 第一人称视角 · 2:3 竖屏无对话框原画（100% 对齐前作手绘排线淡彩画风）</p>
+    <div class="stats">
+      <div class="pill">基准定妆锚点：2 / 2 已通过作者拍板</div>
+      <div class="pill">带对话框成片版：27 / 27 页（含 A/B/C → 隐藏选项 D 破局页）✅</div>
+      <div class="pill">无字纯净原画版：25 / 25 页（1080×1620 像素级对齐原视频）✅</div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button id="btn-bub" onclick="setMode('bubble')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid #d9b974;background:#a67c3b;color:#fff;font-weight:600;font-size:13px;">💬 显示带对话框成片版（27页）</button>
+      <button id="btn-raw" onclick="setMode('raw')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.08);color:#eee;font-weight:600;font-size:13px;">🎨 切换无字纯净原画版（25页）</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="section-title">一、前作风格真值 vs 基准定妆锚点（Anchor Lock）</h2>
+  <div class="anchor-grid">
+    <div class="anchor-card">
+      <img src="orig_refs/clean_crop_xiaohe_upper.png" alt="前作原视频实拍帧" onclick="zoom(this.src)" />
+      <div class="meta"><strong>前作实拍真值帧（基准参考）</strong>来自原视频《痛！——仙凡有别，你会如何选择！.mp4》，提取细腻黑线、排线腮红、半睁琥珀眼与居中 V 领系带。</div>
+    </div>
+    <div class="anchor-card">
+      <img src="anchors/anchor_01_xiaohe_village.png" alt="基准图1：村装小禾" onclick="zoom(this.src)" />
+      <div class="meta"><strong>Anchor 01：村装小禾（已选定）</strong>作者亲自确认的 100% 同风格村装定妆，右侧麻花辫红绳、双交叉领扣、藏青裙与浅灰布袋全锁定。</div>
+    </div>
+    <div class="anchor-card">
+      <img src="anchors/anchor_02_xiaohe_immortal.png" alt="基准图2：化仙小禾" onclick="zoom(this.src)" />
+      <div class="meta"><strong>Anchor 02：化仙小禾·仙服仙纹（已选定）</strong>同脸同画风升级月白鎏金广袖仙裙 + 渐变青岚披帛 + 眉心赤金莲云仙纹。</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">二、全片 25 镜第一人称分镜总览（点击图片可放大检视）</h2>
+  <div class="panel-list" id="panel-list"></div>
+</main>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src="" alt="" /></div>
+
+<script>
+const panels = [
+  { id:'P01', act:'第一幕·村口破局', title:'村口送别 · 命运原点', img:'panels/P01_village_farewell.png', done:true,
+    narration:'若是照着旧日的剧本走，无论选哪一条，尽头都是阴阳两隔。',
+    dialogue:'【小禾】快去吧，别让仙人等急了。记得照顾好自己呀。',
+    cue:'剪辑：先接前作 3 秒高虐闪回（A荒墓/B挡刀/C断情），再切入本图 2 秒后叠原版 A/B/C 选项框并骤然碎裂。' },
+  { id:'P02', act:'第一幕·村口破局', title:'清光破局 · 道不在题中', img:'panels/P02_shatter_old_fate.png', done:true,
+    narration:'仙凡有别？那是困在局里的人，给自己画的牢。',
+    dialogue:'【小禾】阿凡哥……你怎么站着不动呀？刚刚好像有风吹过去了。',
+    cue:'UI 特效：旧 A/B/C 化作碎光散尽，屏中浮现清雅隐藏选项「D：道不在题中。」' },
+  { id:'P03', act:'第二幕·雾中悟道', title:'四五岁入雾 · 后山无路之巅', img:'panels/P03_misty_mountain_path.png', done:true,
+    narration:'早在四五岁那年，你便在村后大雾里撞见一处外人寻不见的山巅。没有宗门牌匾，也没有仙师收徒，只有一株古松、一座旧亭与漫天流云。',
+    dialogue:'（纯留白意境，无角色对话）',
+    cue:'纯第一人称仰望山雾石阶，配空灵古笛，建立古典仙侠深度。' },
+  { id:'P04', act:'第二幕·雾中悟道', title:'静坐观星泉 · 十年心悟', img:'panels/P04_starry_mountain_spring.png', done:true,
+    narration:'往后十年，池中映的从不是白日晴空，而是星河生灭。风声水声，便成了你的经卷。',
+    dialogue:'（纯留白意境，无角色对话）',
+    cue:'纯第一人称俯视石泉倒映银河与落松涟漪，缓慢推镜 4–5 秒。' },
+  { id:'P04b', act:'第二幕·幼年羁绊', title:'四五岁幼年小禾 · 山脚等你下山（新增）', img:'panels/P04b_childhood_xiaohe.png', done:true,
+    narration:'只是你从不贪恋山中岁月。每回日头偏西，总要踩着晚风下山——因为山脚路口，总有个小小的人儿在等你。',
+    dialogue:'【幼年小禾】阿凡哥，你又跑后山玩啦！快吃，我给你偷偷留的热包子！',
+    cue:'孩童平视第一人称视角！与 P06 少女小禾递热干粮形成神级十年成长对照，一句话不说教却直击人心。' },
+  { id:'P05', act:'第二幕·雾中悟道', title:'十年期满 · 雾散唯松', img:'panels/P05_mist_clears_empty_peak.png', done:true,
+    narration:'十年期满回头望去——大雾散尽，山巅什么也没有。没有旧亭，也没有仙师，只有清风明月与山脚炊烟。',
+    dialogue:'（禅意留白，不点破“灵台方寸，本自具足”）',
+    cue:'古琴泛音收尾，给懂《西游记》的观众起一身鸡皮疙瘩。' },
+  { id:'P06', act:'第二幕·十年烟火', title:'山下烟火 · 今晨烙的热干粮', img:'panels/P06_warm_flatbread_doorway.png', done:true,
+    narration:'这十年里，你从未真正离开过村子。山上看星河，山下陪她长大。',
+    dialogue:'【小禾】刚出锅还热乎着呢！拿去垫垫肚子吧。 / 【你】不留着路上吃了，现在就陪你一起吃。',
+    cue:'直接反转原版 A 线最催泪的干粮镜，暖阳热气取代酸涩告别。' },
+  { id:'P07', act:'第二幕·十年烟火', title:'夕阳稻田 · 并肩归家', img:'panels/P07_sunset_ricefield_walk.png', done:true,
+    narration:'山中岁月长，人间烟火暖。所谓长生大道，若连身边人都带不走，那这仙，不修也罢。',
+    dialogue:'【小禾】阿凡哥，走快点呀！天黑前我还要给你做晚饭呢！',
+    cue:'黄昏回眸新姿态，自然铺垫十年真情。' },
+  { id:'P08', act:'第三幕·村口立威', title:'白发仙人临凡 · 旧规作废', img:'panels/P08_white_immortal_descends.png', done:true,
+    narration:'这一日，云端果然落下一位白发仙人，居高临下要收你入宗，目光扫过身旁的小禾，照旧下了那道冰冷的判词。',
+    dialogue:'【白发仙人】小子，你身具灵根，合该随老夫入宗。至于你身旁这村女——全无半点灵根，乃彻底凡胎，注定一生无缘仙道。仙凡有别，当断则断。',
+    cue:'100% 还原前作白发仙人造型，先当面甩出“女主全无修仙资质”的旧铁律，为后文一念化仙蓄足爽点！' },
+  { id:'P09', act:'第三幕·村口立威', title:'清光微起 · 苍穹震颤', img:'panels/P09_sky_trembles_xiaohe_curious.png', done:true,
+    narration:'你只是轻抬一手，清光涟漪无声漫上云端，苍穹骤然生出金色裂纹。',
+    dialogue:'【你】这世间的仙途，谁说只能按你们的规矩走？ / 【小禾】咦……天上那位神仙，怎么好像在发抖呀？',
+    cue:'小禾仰头好奇侧颜，与天上摇晃仙人形成绝妙喜剧反差爽感。' },
+  { id:'P10', act:'第三幕·村口立威', title:'仙人失色 · 白云崩裂', img:'panels/P10_white_immortal_terrified.png', done:true,
+    narration:'活了三百年的白发仙人直到今日才明白，在真正的道面前，所谓仙凡高下不过井底观天。',
+    dialogue:'【白发仙人】这绝非金丹，也绝非元婴……你这凡村小子，究竟是何方大能？！',
+    cue:'仰拍特写，白云崩碎、冷汗直流，瞬间拉满爽点。' },
+  { id:'P11', act:'第三幕·村口立威', title:'红黑袍邪修现身 · 血煞扑面', img:'panels/P11_evil_cultivator_arrives.png', done:true,
+    narration:'偏在此时，村外闯来负伤邪修——正是旧日 B 线夺走小禾性命的恶徒。',
+    dialogue:'【邪修】哈哈哈天助老夫！这凡村竟藏着灵根苗子，待本座抽干精血补全道基——',
+    cue:'100% 还原前作 B 线红黑袍邪修，把旧恨瞬间勾起。' },
+  { id:'P12', act:'第三幕·村口立威', title:'“太吵了” · 弹指灰飞烟灭', img:'panels/P12_one_flick_annihilates_evil.png', done:true,
+    narration:'曾经让凡人绝望到肝肠寸断的灭顶之灾，在你指尖，甚至接不住轻轻一弹。',
+    dialogue:'【你】太吵了。',
+    cue:'第一人称前景弹指，一缕淡金白清光击碎暗红煞气、邪修在骇然中溃散成流光尘埃。' },
+  { id:'P13', act:'第四幕·一念化仙', title:'伸手相牵 · 掌中星尘', img:'panels/P13_reaching_hand_to_xiaohe.png', done:true,
+    narration:'你回身向她伸出手，掌心流转温润青金星尘。',
+    dialogue:'【小禾】阿凡哥……刚才仙人说得对，我生来没有灵根，本来就修不了仙的…… / 【你】没有灵根？那是他们没本事。把手给我——他们苦修一辈子才敢奢望的长生，我一念就能给你。',
+    cue:'先抑后扬最戳心的一刻！小禾轻轻把指尖放入你掌心。' },
+  { id:'P14', act:'第四幕·一念化仙', title:'一念化仙 · 仙衣初成，莲纹绽眉', img:'panels/P14_xiaohe_immortal_transformation.png', done:true,
+    narration:'漫天灵霞涌入村口，粗布旧衫化作月白鎏金广袖仙衣，赤金莲纹在眉心悄然绽放。无需天赐灵根，也不必苦修炼气筑基——百年凡胎，在你一念之间，一步成仙。',
+    dialogue:'（配合空灵弦乐升调，停留 5–6 秒展示华丽仙服与额头仙纹）',
+    cue:'锚定 Anchor 02，全片第一视觉大高光！跳过全部旧修仙体系，一念点凡成仙！' },
+  { id:'P15', act:'第四幕·一念化仙', title:'身轻踏云 · 笑别故村', img:'panels/P15_floating_above_village.png', done:true,
+    narration:'清风托起二人身姿，茅草小村在脚下渐渐远去。',
+    dialogue:'【小禾】阿凡哥……我怎么觉得身子轻得像要飞起来啦！ / 【你】牵好手，带你去看看天上是什么样子。',
+    cue:'第一人称牵手凌空微俯视，仙服披帛飞扬。' },
+  { id:'P16', act:'第五幕·携妻闹天宫', title:'直临云海旧仙门 · 众老横空阻道', img:'panels/P16_old_immortal_sect_gate.png', done:true,
+    narration:'云海之上，千年旧仙门钟声大作。待看清你身旁本该毫无灵根的凡女竟一步登仙，数十位长老骇然失色，仍强撑威严横剑阻路。',
+    dialogue:'【宗门长老】狂徒止步！此女本是毫无灵根的凡胎，你竟敢妄动逆天手段点凡成仙、擅闯山门？！速速束手就擒！',
+    cue:'呼应原版 A 线红柱灰瓦宗门建筑，顺势借长老之口二次坐实“无灵根一念成仙”的震撼感！' },
+  { id:'P17', act:'第五幕·携妻闹天宫', title:'护妻身侧 · 一袖扫碎万柄飞剑', img:'panels/P17_sleeve_shatters_swords.png', done:true,
+    narration:'你牵着小禾步子都没停，只漫不经心一挥袖，护山大阵与漫天飞剑尽作流萤。',
+    dialogue:'（清脆兵刃碎裂音效 + 微震动特效）',
+    cue:'左侧仙服小禾安稳观望，右下角前景广袖横扫化金光破万剑。' },
+  { id:'P18', act:'第五幕·携妻闹天宫', title:'一指裂天门 · 旧律当众作废', img:'panels/P18_splitting_immortal_gate.png', done:true,
+    narration:'一道清光冲天而起，矗立千年的山门石牌坊当众裂作两半。',
+    dialogue:'【你】既然旧规矩容不下她，那这规矩，今日便别留了。',
+    cue:'“带着老婆大闹天宫”最炸裂名场面！' },
+  { id:'P19', act:'第五幕·携妻闹天宫', title:'九霄紫雷降世 · 旧劫重临', img:'panels/P19_nine_heavens_purple_lightning.png', done:true,
+    narration:'苍穹震怒，曾让旧日里的你骨碎筋折的九霄紫雷轰然压下。',
+    dialogue:'【小禾】阿凡哥……这雷好凶，咱们没事吧？',
+    cue:'直接呼应原版 A 线第 16 镜九霄紫白神雷！' },
+  { id:'P20', act:'第五幕·携妻闹天宫', title:'掌托神雷 · 化雷海为漫天花路', img:'panels/P20_lightning_turns_to_petals.png', done:true,
+    narration:'你笑着抬手一拂，狂暴紫雷竟温顺散开，化作漫天金雨与流光花瓣，在云端铺出通天大道。',
+    dialogue:'【你】不过是一场烟花罢了。看好了，别眨眼。',
+    cue:'炸雷骤停转清风花雨，全片神性诗意巅峰！' },
+  { id:'P21', act:'第五幕·携妻闹天宫', title:'旧仙门鸦雀无声 · 小禾莞尔回眸', img:'panels/P21_xiaohe_laughs_above_humbled_sect.png', done:true,
+    narration:'身后是鸦雀无声、道心碎裂的旧仙门，从此天地间再无人敢提“仙凡有别”。',
+    dialogue:'【小禾】噗嗤……阿凡哥，原来天上的雷，也没那么吓人嘛！',
+    cue:'远景裂开的千年石门与俯首众长老，近景小禾掩唇轻笑弯眼回眸。' },
+  { id:'P22', act:'第六幕·终章星海', title:'越过九重天 · 步入无边星海', img:'panels/P22_walking_into_star_sea.png', done:true,
+    narration:'穿过最后一层云海，前方是无边星河。这一次，没有百年枯等，没有遗憾告别。',
+    dialogue:'（星河弯月首尾呼应 P04 观星泉）',
+    cue:'仙服小禾步履轻盈踏云回眸伸手，披帛在无边星海流淌。' },
+  { id:'P23', act:'第六幕·终章星海', title:'十指相扣 · 岁月同归', img:'panels/P23_interlocked_hands_closeup.png', done:true,
+    narration:'曾经怎么选都是痛的死局，如今终于由你亲手写下新的开头。',
+    dialogue:'（无声胜有声的温柔牵手特写）',
+    cue:'第一人称前景双手十指相扣，背景柔焦星河云海。' },
+  { id:'P24', act:'第六幕·终章星海', title:'终章定格 · 星海回眸', img:'panels/P24_finale_starry_smile.png', done:true,
+    narration:'（停留 3 秒温柔淡出，字幕：仙凡有别？——道不在题中 · 剧终）',
+    dialogue:'【小禾】阿凡哥，天这么大……咱们接下来，先去哪儿呀？ / 【你】天大地大，你想去哪儿，我们就去哪儿。',
+    cue:'终章定格近景，小禾在九天星海之下笑得自由而灿烂。' }
+];
+
+const bubbleMap = {
+  P01:'export_with_bubbles_1080x1620/01_village_farewell.jpg',
+  P01b:'export_with_bubbles_1080x1620/01b_ui_old_choices.jpg',
+  P01c:'export_with_bubbles_1080x1620/01c_ui_shatter_option_D.jpg',
+  P02:'export_with_bubbles_1080x1620/02_shatter_old_fate.jpg',
+  P03:'export_with_bubbles_1080x1620/03_misty_mountain_path.jpg',
+  P04:'export_with_bubbles_1080x1620/04_starry_mountain_spring.jpg',
+  P04b:'export_with_bubbles_1080x1620/05_childhood_xiaohe.jpg',
+  P05:'export_with_bubbles_1080x1620/06_mist_clears_empty_peak.jpg',
+  P06:'export_with_bubbles_1080x1620/07_warm_flatbread_doorway.jpg',
+  P07:'export_with_bubbles_1080x1620/08_sunset_ricefield_walk.jpg',
+  P08:'export_with_bubbles_1080x1620/09_white_immortal_descends.jpg',
+  P09:'export_with_bubbles_1080x1620/10_sky_trembles_xiaohe_curious.jpg',
+  P10:'export_with_bubbles_1080x1620/11_white_immortal_terrified.jpg',
+  P11:'export_with_bubbles_1080x1620/12_evil_cultivator_arrives.jpg',
+  P12:'export_with_bubbles_1080x1620/13_one_flick_annihilates_evil.jpg',
+  P13:'export_with_bubbles_1080x1620/14_reaching_hand_to_xiaohe.jpg',
+  P14:'export_with_bubbles_1080x1620/15_xiaohe_immortal_transformation.jpg',
+  P15:'export_with_bubbles_1080x1620/16_floating_above_village.jpg',
+  P16:'export_with_bubbles_1080x1620/17_old_immortal_sect_gate.jpg',
+  P17:'export_with_bubbles_1080x1620/18_sleeve_shatters_swords.jpg',
+  P18:'export_with_bubbles_1080x1620/19_splitting_immortal_gate.jpg',
+  P19:'export_with_bubbles_1080x1620/20_nine_heavens_purple_lightning.jpg',
+  P20:'export_with_bubbles_1080x1620/21_lightning_turns_to_petals.jpg',
+  P21:'export_with_bubbles_1080x1620/22_xiaohe_laughs_above_humbled_sect.jpg',
+  P22:'export_with_bubbles_1080x1620/23_walking_into_star_sea.jpg',
+  P23:'export_with_bubbles_1080x1620/24_interlocked_hands_closeup.jpg',
+  P24:'export_with_bubbles_1080x1620/25_finale_starry_smile.jpg',
+};
+const uiExtra = [
+  { id:'P01b', act:'第一幕·选项界面', title:'旧版 A/B/C 三选一界面（高虐记忆唤醒）', img:bubbleMap.P01b, uiOnly:true, done:true,
+    narration:'（界面复刻原视频 A/B/C 三选项，金框试探落在 A 上）',
+    dialogue:'A：等我修炼有成了…… / B：我要留在这里…… / C：仙凡有别……',
+    cue:'紧接 01 村口送别，1–2 秒后骤然定格碎裂。' },
+  { id:'P01c', act:'第一幕·破局高燃', title:'清光碎旧题 · 隐藏选项 D 浮现', img:bubbleMap.P01c, uiOnly:true, done:true,
+    narration:'（旧 A/B/C 如琉璃龟裂，清雅金框浮现「D：道不在题中。」）',
+    dialogue:'D：道不在题中。',
+    cue:'配清越玉磬声，破第四面墙，零低级网文味！' }
+];
+const fullList = [panels[0], ...uiExtra, ...panels.slice(1)];
+let currentMode = 'bubble';
+
+function renderList() {
+  const list = document.getElementById('panel-list');
+  list.innerHTML = '';
+  fullList.forEach(p => {
+    if (currentMode === 'raw' && p.uiOnly) return;
+    const src = currentMode === 'bubble' ? (bubbleMap[p.id] || p.img) : p.img;
+    const el = document.createElement('div');
+    el.className = 'panel-card';
+    el.innerHTML = `
+      <div class="panel-visual">
+        <img src="${src}" alt="${p.id} ${p.title}" onclick="zoom('${src}')" />
+      </div>
+      <div class="panel-body">
+        <div class="panel-head">
+          <div><span class="act-tag">${p.act}</span> <span class="panel-id">${p.id}｜${p.title}</span></div>
+          <span class="badge ok">${currentMode === 'bubble' ? '💬 成片带对话框' : '🎨 无字纯净原画'}</span>
+        </div>
+        <p class="line"><b>旁白：</b>${p.narration}</p>
+        <p class="line"><b>台词：</b>${p.dialogue}</p>
+        <div class="cue"><b>镜头与剪辑提示：</b>${p.cue}</div>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function setMode(m) {
+  currentMode = m;
+  document.getElementById('btn-bub').style.background = m === 'bubble' ? '#a67c3b' : 'rgba(255,255,255,0.08)';
+  document.getElementById('btn-raw').style.background = m === 'raw' ? '#a67c3b' : 'rgba(255,255,255,0.08)';
+  renderList();
+}
+
+renderList();
+
+function zoom(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+</body>
+</html>
