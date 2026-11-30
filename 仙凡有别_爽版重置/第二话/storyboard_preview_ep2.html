@@ -3,36 +3,44 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《爽！——仙凡有别，这一次我来制作真结局！》第二话 · 分镜预览（19/20 已出图）</title>
+<title>《爽！——仙凡有别，这一次我来制作真结局！》第二话 · 完整成片工作台（20/20）</title>
 <style>
   :root { --bg:#121318; --card:#1b1d25; --line:#2c3040; --gold:#e7c88a; --text:#ece8df; --muted:#9ea3b4; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:24px 28px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#1b1d26,#121318); }
+  header { padding:26px 28px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#1d202b,#121318); }
   h1 { margin:0 0 8px; font-size:22px; color:var(--gold); }
-  .meta { color:var(--muted); font-size:14px; line-height:1.6; }
+  .meta { color:var(--muted); font-size:14px; line-height:1.65; }
+  .bar { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .btn { cursor:pointer; padding:8px 16px; border-radius:8px; border:1px solid #d9b974; background:rgba(255,255,255,0.06); color:#eee; font-weight:600; font-size:13px; }
+  .btn.active { background:#a67c3b; color:#fff; }
+  .pill { font-size:12px; padding:5px 12px; border-radius:999px; background:#232735; border:1px solid #353b4f; color:var(--gold); }
   main { max-width:1360px; margin:0 auto; padding:24px; }
   h2 { margin:28px 0 14px; font-size:18px; color:var(--gold); border-left:3px solid var(--gold); padding-left:10px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
   .card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; background:#0d0e12; cursor:zoom-in; }
-  .placeholder { width:100%; aspect-ratio:2/3; display:flex; align-items:center; justify-content:center; padding:18px; text-align:center; background:#161820; color:var(--muted); font-size:13px; border-bottom:1px dashed var(--line); }
   .info { padding:12px 14px; }
-  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:999px; background:#292d3b; color:var(--gold); margin-bottom:6px; }
-  .tag.todo { color:#9ea3b4; }
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#292d3b; color:var(--gold); margin-bottom:6px; }
   .title { font-weight:600; font-size:14px; margin-bottom:6px; }
   .script { font-size:12.5px; color:#c8ccd8; line-height:1.55; }
-  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:99; padding:20px; }
+  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:99; padding:20px; cursor:zoom-out; }
   .lightbox.open { display:flex; }
   .lightbox img { max-height:94vh; max-width:94vw; border-radius:8px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第二话：云端仙府与重塑仙规（进度 19 / 20）</h1>
+  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第二话：云端仙府与重塑仙规（20 / 20 终版完成 ✅）</h1>
   <div class="meta">
-    基准锚点：<code>anchor_03_xiaohe_bride.png</code>（仙嫁衣凤冠红盖头小禾）+ <code>anchor_04_cloud_palace.png</code>（九天云端神仙大仙府）均为作者拍板方案 1。<br />
-    前 19 镜（E2_01–E2_19）已全部生成并通过画风/人脸 QA；仅剩终章定格 <code>E2_20</code>（1 张）及全 20 页原片漫画对话框合成将在下一轮收官！
+    基准锚点：<code>anchor_03_xiaohe_bride.png</code>（仙嫁衣凤冠红盖头小禾）+ <code>anchor_04_cloud_palace.png</code>（九天云端神仙大仙府），均经作者拍板锁定。<br />
+    全四幕共 20 镜已全部通过画风/人脸/气泡零遮挡 QA，支持在 <strong>1080×1620 带原片漫画对话框成片版</strong> 与 <strong>1080×1620 无字纯净原画版</strong> 之间一键切换检视！
+  </div>
+  <div class="bar">
+    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（20页）</button>
+    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（20页）</button>
+    <span class="pill">分辨率：1080×1620（像素级对齐原视频）</span>
+    <span class="pill">导出目录：export_with_bubbles_1080x1620/ &amp; export_ready_1080x1620/</span>
   </div>
 </header>
 <main id="app"></main>
@@ -40,68 +48,80 @@
 <script>
 const acts = [
   {
-    name: "第一幕｜九天安家 · 一念起仙府（5 / 5 已产出 ✅）",
+    name: "第一幕｜九天安家 · 一念起仙府（5 / 5 终版完成 ✅）",
     items: [
-      ["E2_01", "星海云巅 · 问她想要怎样的家", "panels/E2_01_choosing_home_in_clouds.png", "「只要有阿凡哥在身边，哪怕还是村里那间小茅草屋，我也觉得很好呀。」"],
-      ["E2_02", "拂袖造洞天 · 云海起琼楼", "panels/E2_02_conjuring_cloud_palace.png", "「茅草屋风吹雨淋的，可配不上你。既然成了神仙，那便住得像样些。」"],
-      ["E2_03", "九天云端神仙大仙府（锚点04）", "panels/E2_03_cloud_palace_panoramic.png", "一念之间，一座清雅绝尘、比旧仙门气派十倍的九天大仙府稳稳落在了云端之上。"],
-      ["E2_04", "仙府水榭 · 不变的金黄大圆饼", "panels/E2_04_palace_veranda_flatbread.png", "「阿凡哥，快尝尝！用仙府里的泉水烙的大圆饼，好像比从前还香呢！」"],
-      ["E2_05", "星夜悬灯 · 为她备下真正大婚", "panels/E2_05_starlit_wedding_prep.png", "红绸绕玉栏，万灯入星海。旧日里欠她的那场风光大婚，今晚一分不差地补回来。"]
+      ["E2_01", "星海云巅 · 问她想要怎样的家", "01_choosing_home_in_clouds.jpg", "「只要有阿凡哥在身边，哪怕还是村里那间小茅草屋，我也觉得很好呀。」"],
+      ["E2_02", "拂袖造洞天 · 云海起琼楼", "02_conjuring_cloud_palace.jpg", "「茅草屋风吹雨淋的，可配不上你。既然成了神仙，那便住得像样些。」"],
+      ["E2_03", "九天云端神仙大仙府（锚点04）", "03_cloud_palace_panoramic.jpg", "一念之间，一座清雅绝尘、比旧仙门气派十倍的九天大仙府稳稳落在了云端之上。"],
+      ["E2_04", "仙府水榭 · 不变的金黄大圆饼", "04_palace_veranda_flatbread.jpg", "「阿凡哥，快尝尝！用仙府泉水烙的大圆饼，好像比从前还香呢！」"],
+      ["E2_05", "星夜悬灯 · 为她备下真正大婚", "05_starlit_wedding_prep.jpg", "红绸绕玉栏，万灯入星海。旧日里欠她的那场风光大婚，今晚一分不差地补回来。"]
     ]
   },
   {
-    name: "第二幕｜凤冠大婚 · 万仙贺喜与真实红盖头（5 / 5 已产出 ✅）",
+    name: "第二幕｜凤冠大婚 · 万仙贺喜与真实红盖头（5 / 5 终版完成 ✅）",
     items: [
-      ["E2_06", "玉桥之外 · 旧仙门万仙排班贺喜", "panels/E2_06_sect_elders_offering_gifts.png", "白发仙人与各宗老祖捧着重礼战战兢兢排班躬身桥外：「恭贺前辈与仙子百年好合！」"],
-      ["E2_07", "红烛星窗 · 步入真正的新房", "panels/E2_07_entering_bridal_chamber.png", "绛红绣金纱幔之间，她安安静静坐在那里——这一次，不是元婴心魔里的虚妄幻梦。"],
-      ["E2_08", "轻掀红盖头 · 这一次不再是梦（锚点03）", "panels/E2_08_lifting_real_red_veil.png", "「阿凡哥……」「小禾，往后千秋万岁，再没什么能把我们分开了。」"],
-      ["E2_09", "合卺交杯 · 饮下真正的合欢酒", "panels/E2_09_drinking_nuptial_wine.png", "「阿凡哥……我不是在做梦吧？」「不是梦。从今往后，每一天都是真的。」"],
-      ["E2_10", "新婚清晨 · 俯瞰云下人间愁云", "panels/E2_10_looking_down_at_mortal_storm.png", "「阿凡哥……下头那片村子，好像遭了大灾……他们好可怜呀。」"]
+      ["E2_06", "玉桥之外 · 旧仙门万仙排班贺喜", "06_sect_elders_offering_gifts.jpg", "白发仙人与各宗老祖捧着重礼战战兢兢排班躬身桥外：「恭贺前辈与仙子百年好合！」"],
+      ["E2_07", "红烛星窗 · 步入真正的新房", "07_entering_bridal_chamber.jpg", "绛红绣金纱幔之间，她安安静静坐在那里——这一次，不再是元婴心魔里的虚妄幻梦。"],
+      ["E2_08", "轻掀红盖头 · 这一次不再是梦（锚点03）", "08_lifting_real_red_veil.jpg", "「阿凡哥……」「小禾，往后千秋万岁，再没什么能把我们分开了。」"],
+      ["E2_09", "合卺交杯 · 饮下真正的合欢酒", "09_drinking_nuptial_wine.jpg", "「阿凡哥……我不是在做梦吧？」「不是梦。从今往后，每一天都是真的。」"],
+      ["E2_10", "新婚清晨 · 俯瞰云下人间愁云", "10_looking_down_at_mortal_storm.jpg", "「阿凡哥……下头那片村子，好像遭了大灾……他们好可怜呀。」"]
     ]
   },
   {
-    name: "第三幕｜上界降旨 · 生死人肉白骨与二闹天宫（6 / 6 已产出 ✅）",
+    name: "第三幕｜上界降旨 · 生死人肉白骨与二闹天宫（6 / 6 终版完成 ✅）",
     items: [
-      ["E2_11", "上界司命仙官降临 · 宣读冰冷天条", "panels/E2_11_upper_realm_officials.png", "三名上界司命仙官捧旨喝止：凡人生死如草芥，岂容擅改！"],
-      ["E2_12", "拂袖平人劫 · 真正“生死人肉白骨”", "panels/E2_12_reviving_mortal_world.png", "温润拂袖，翠金生机倾泻人间——枯木逢春、无辜凡人齐齐重续生机！"],
-      ["E2_13", "携妻直上九重司命天宫", "panels/E2_13_ascending_heavenly_palace.png", "「既然上面的人总拿老天条说事，咱们干脆上去把规矩重新写一遍。」"],
-      ["E2_14", "踏云入殿 · 万千天兵定身落戟", "panels/E2_14_walking_past_frozen_guards.png", "牵着小禾闲庭信步踏过白玉长廊，万千金甲天兵锋芒尽数定格半空。"],
-      ["E2_15", "司命殿前 · 万载“仙凡殊途”旧天碑", "panels/E2_15_ancient_heavenly_stele.png", "玄玉天碑锁满金链，镇压“灵根定命、仙凡殊途”的万载铁律。"],
-      ["E2_16", "一指抹旧碑 · 碎锁立新道", "panels/E2_16_wiping_heavenly_stele.png", "一指轻拂，旧链化光蝶、旧律尽消融：「凡尘有真心善念者，皆可问长生。」"]
+      ["E2_11", "上界司命仙官降临 · 宣读冰冷天条", "11_upper_realm_officials.jpg", "三名上界司命仙官捧旨喝止：凡人生死如草芥，岂容擅改！"],
+      ["E2_12", "拂袖平人劫 · 真正“生死人肉白骨”", "12_reviving_mortal_world.jpg", "温润拂袖，翠金生机倾泻人间——枯木逢春、无辜凡人齐齐重续生机！"],
+      ["E2_13", "携妻直上九重司命天宫", "13_ascending_heavenly_palace.jpg", "「嗯，既然上面总拿老天条说事，咱们干脆上去把规矩重新写一遍。」"],
+      ["E2_14", "踏云入殿 · 万千天兵定身落戟", "14_walking_past_frozen_guards.jpg", "牵着小禾闲庭信步踏过白玉长廊，万千金甲天兵锋芒尽数定格半空。"],
+      ["E2_15", "司命殿前 · 万载“仙凡殊途”旧天碑", "15_ancient_heavenly_stele.jpg", "玄玉天碑锁满金链，镇压“灵根定命、仙凡殊途”的万载铁律。"],
+      ["E2_16", "一指抹旧碑 · 碎锁立新道", "16_wiping_heavenly_stele.jpg", "一指轻拂，旧链化光蝶、旧律尽消融：「凡尘有真心善念者，皆可问长生。」"]
     ]
   },
   {
-    name: "第四幕｜新道惠人间 · 逍遥回仙府（3 / 4 已产出 ✅，仅剩终章 E2_20）",
+    name: "第四幕｜新道惠人间 · 逍遥回仙府（4 / 4 终版完成 ✅）",
     items: [
-      ["E2_17", "清光洒人间 · 新神仙气象落凡尘", "panels/E2_17_new_dao_blesses_mortal_world.png", "万道青金星辉自九重天垂落山河，新神仙时代自此开启。"],
-      ["E2_18", "满殿众仙俯首 · 牵妻洒脱离去", "panels/E2_18_leaving_humbled_heaven.png", "满殿上界仙官伏地敬拜，你们已悠然牵手转身回家。"],
-      ["E2_19", "夕阳归家 · 云端仙府灯火暖", "panels/E2_19_returning_to_cloud_palace_sunset.png", "夕阳正好，云端仙府桃花暖灯静候主人归来。"],
-      ["E2_20", "终章定格 · 仙府花廊煮茶看云", null, "「时间多的是。咱们慢慢看，看一辈子。」第二话剧终。"]
+      ["E2_17", "清光洒人间 · 新神仙气象落凡尘", "17_new_dao_blesses_mortal_world.jpg", "万道青金星辉自九重天垂落山河，新神仙时代自此开启。"],
+      ["E2_18", "满殿众仙俯首 · 牵妻洒脱离去", "18_leaving_humbled_heaven.jpg", "满殿上界仙官伏地敬拜，你们已悠然牵手转身回家。"],
+      ["E2_19", "夕阳归家 · 云端仙府灯火暖", "19_returning_to_cloud_palace_sunset.jpg", "夕阳正好，云端仙府桃花暖灯静候主人归来。"],
+      ["E2_20", "终章定格 · 仙府花廊煮茶看云", "20_finale_tea_in_cloud_palace.jpg", "「阿凡哥，茶沏好啦。」「时间多的是。咱们慢慢看，看一辈子。」第二话剧终。"]
     ]
   }
 ];
+
+let mode = "bubble";
 const app = document.getElementById("app");
 const lb = document.getElementById("lb");
 const lbImg = document.getElementById("lb-img");
-for (const act of acts) {
-  const h = document.createElement("h2");
-  h.textContent = act.name;
-  app.appendChild(h);
-  const g = document.createElement("div");
-  g.className = "grid";
-  for (const [id, title, img, desc] of act.items) {
-    const c = document.createElement("div");
-    c.className = "card";
-    if (img) {
-      c.innerHTML = `<img src="${img}" alt="${id}" /><div class="info"><span class="tag">${id} · 已通过 QA</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
-      c.querySelector("img").onclick = () => { lbImg.src = img; lb.classList.add("open"); };
-    } else {
-      c.innerHTML = `<div class="placeholder">${id}<br/>下一轮批量出图 + 对话框合成</div><div class="info"><span class="tag todo">${id} · 待生成</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+
+function render() {
+  app.innerHTML = "";
+  const dir = mode === "bubble" ? "export_with_bubbles_1080x1620/" : "export_ready_1080x1620/";
+  for (const act of acts) {
+    const h = document.createElement("h2");
+    h.textContent = act.name;
+    app.appendChild(h);
+    const g = document.createElement("div");
+    g.className = "grid";
+    for (const [id, title, fname, desc] of act.items) {
+      const src = dir + fname;
+      const c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">${id} · ${mode === "bubble" ? "💬 带对话框成片" : "🎨 无字纯净原画"}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+      c.querySelector("img").onclick = () => { lbImg.src = src; lb.classList.add("open"); };
+      g.appendChild(c);
     }
-    g.appendChild(c);
+    app.appendChild(g);
   }
-  app.appendChild(g);
 }
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("btn-bub").classList.toggle("active", m === "bubble");
+  document.getElementById("btn-raw").classList.toggle("active", m === "clean");
+  render();
+}
+render();
 </script>
 </body>
 </html>
