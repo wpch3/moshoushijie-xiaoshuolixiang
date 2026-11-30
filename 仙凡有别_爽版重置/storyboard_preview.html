@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《仙凡有别？——道不在题中》爽版重置 · 完整分镜工作台</title>
+<title>《爽！——仙凡有别，这一次我来制作真结局！》第一话 · 完整分镜工作台</title>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -120,16 +120,16 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>《仙凡有别？——这一世，我带小禾踏破南天》爽版重置工作台</h1>
-    <p>格局 B · 隐藏选项 D · 全程 100% 第一人称视角 · 2:3 竖屏无对话框原画（100% 对齐前作手绘排线淡彩画风）</p>
+    <h1>《爽！——仙凡有别，这一次我来制作真结局！》第一话工作台</h1>
+    <p>格局 B · 隐藏选项 D（道不在题中） · 全程 100% 第一人称视角 · 1080×1620 竖屏（100% 对齐前作手绘排线淡彩画风）</p>
     <div class="stats">
       <div class="pill">基准定妆锚点：2 / 2 已通过作者拍板</div>
-      <div class="pill">带对话框成片版：27 / 27 页（含 A/B/C → 隐藏选项 D 破局页）✅</div>
-      <div class="pill">无字纯净原画版：25 / 25 页（1080×1620 像素级对齐原视频）✅</div>
+      <div class="pill">带对话框成片版：28 / 28 页（含 A/B/C → D 破局页 + 云海截杀因果桥段）✅</div>
+      <div class="pill">无字纯净原画版：26 / 26 页（1080×1620 像素级对齐原视频）✅</div>
     </div>
     <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-      <button id="btn-bub" onclick="setMode('bubble')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid #d9b974;background:#a67c3b;color:#fff;font-weight:600;font-size:13px;">💬 显示带对话框成片版（27页）</button>
-      <button id="btn-raw" onclick="setMode('raw')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.08);color:#eee;font-weight:600;font-size:13px;">🎨 切换无字纯净原画版（25页）</button>
+      <button id="btn-bub" onclick="setMode('bubble')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid #d9b974;background:#a67c3b;color:#fff;font-weight:600;font-size:13px;">💬 显示带对话框成片版（28页）</button>
+      <button id="btn-raw" onclick="setMode('raw')" style="cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.08);color:#eee;font-weight:600;font-size:13px;">🎨 切换无字纯净原画版（26页）</button>
     </div>
   </div>
 </header>
@@ -151,7 +151,7 @@
     </div>
   </div>
 
-  <h2 class="section-title">二、全片 25 镜第一人称分镜总览（点击图片可放大检视）</h2>
+  <h2 class="section-title">二、全片 26 镜（含 2 页互动选项 UI 共 28 页）第一人称分镜总览（点击图片可放大检视）</h2>
   <div class="panel-list" id="panel-list"></div>
 </main>
 
@@ -199,10 +199,10 @@ const panels = [
     narration:'你只是轻抬一手，清光涟漪无声漫上云端，苍穹骤然生出金色裂纹。',
     dialogue:'【你】这世间的仙途，谁说只能按你们的规矩走？ / 【小禾】咦……天上那位神仙，怎么好像在发抖呀？',
     cue:'小禾仰头好奇侧颜，与天上摇晃仙人形成绝妙喜剧反差爽感。' },
-  { id:'P10', act:'第三幕·村口立威', title:'仙人失色 · 白云崩裂', img:'panels/P10_white_immortal_terrified.png', done:true,
-    narration:'活了三百年的白发仙人直到今日才明白，在真正的道面前，所谓仙凡高下不过井底观天。',
-    dialogue:'【白发仙人】这绝非金丹，也绝非元婴……你这凡村小子，究竟是何方大能？！',
-    cue:'仰拍特写，白云崩碎、冷汗直流，瞬间拉满爽点。' },
+  { id:'P10', act:'第三幕·村口立威', title:'仙人失色 · 狼狈遁回搬救兵', img:'panels/P10_white_immortal_terrified.png', done:true,
+    narration:'他恼羞成怒又惊惧交加，不敢再留，当即狼狈遁回云海旧仙门去搬救兵。',
+    dialogue:'【白发仙人】这绝非金丹，也绝非元婴……区区凡村，怎会有如此妖孽？！',
+    cue:'仰拍特写，白云崩碎、冷汗直流，同时埋下第五幕“旧仙门半路截杀”的因果伏笔！' },
   { id:'P11', act:'第三幕·村口立威', title:'红黑袍邪修现身 · 血煞扑面', img:'panels/P11_evil_cultivator_arrives.png', done:true,
     narration:'偏在此时，村外闯来负伤邪修——正是旧日 B 线夺走小禾性命的恶徒。',
     dialogue:'【邪修】哈哈哈天助老夫！这凡村竟藏着灵根苗子，待本座抽干精血补全道基——',
@@ -221,29 +221,33 @@ const panels = [
     cue:'锚定 Anchor 02，全片第一视觉大高光！跳过全部旧修仙体系，一念点凡成仙！' },
   { id:'P15', act:'第四幕·一念化仙', title:'身轻踏云 · 笑别故村', img:'panels/P15_floating_above_village.png', done:true,
     narration:'清风托起二人身姿，茅草小村在脚下渐渐远去。',
-    dialogue:'【小禾】阿凡哥……我怎么觉得身子轻得像要飞起来啦！ / 【你】牵好手，带你去看看天上是什么样子。',
-    cue:'第一人称牵手凌空微俯视，仙服披帛飞扬。' },
-  { id:'P16', act:'第五幕·携妻闹天宫', title:'直临云海旧仙门 · 众老横空阻道', img:'panels/P16_old_immortal_sect_gate.png', done:true,
-    narration:'云海之上，千年旧仙门钟声大作。待看清你身旁本该毫无灵根的凡女竟一步登仙，数十位长老骇然失色，仍强撑威严横剑阻路。',
-    dialogue:'【宗门长老】狂徒止步！此女本是毫无灵根的凡胎，你竟敢妄动逆天手段点凡成仙、擅闯山门？！速速束手就擒！',
-    cue:'呼应原版 A 线红柱灰瓦宗门建筑，顺势借长老之口二次坐实“无灵根一念成仙”的震撼感！' },
-  { id:'P17', act:'第五幕·携妻闹天宫', title:'护妻身侧 · 一袖扫碎万柄飞剑', img:'panels/P17_sleeve_shatters_swords.png', done:true,
+    dialogue:'【小禾】阿凡哥……我怎么觉得身子轻得像要飞起来啦！ / 【你】牵好我的手。你在村里抬头看了十几年天，今日我带你真正上云海走一遭。',
+    cue:'第一人称牵手凌空微俯视，主角本意只是带小禾惬意赏云海，绝非主动找茬。' },
+  { id:'P15b', act:'第五幕·云海旧仙门', title:'半路截杀 · 白发仙人捏碎传讯玉符', img:'panels/P15b_white_immortal_summons_sect.png', done:true,
+    narration:'可刚踏入云海，方才在村口颜面扫地的白发仙人，竟已搬来本宗长老半路截杀，捏碎传讯玉符召动全宗！',
+    dialogue:'【白发仙人】诸位长老，就是这狂徒！羞辱老夫不说，还妄动邪法点无灵根凡女成仙、坏我仙门千年铁律！速启护山大阵拦下！',
+    cue:'关键因果衔接补画镜！完整闭环“白发仙人怀恨搬救兵 → 旧仙门主动围杀 → 主角护妻顺手立威”的逻辑链。' },
+  { id:'P16', act:'第五幕·云海旧仙门', title:'旧仙门钟声大作 · 护山大阵围杀', img:'panels/P16_old_immortal_sect_gate.png', done:true,
+    narration:'玉符既碎，前方云海旧仙门钟声大作。数十位金丹、元婴长老闻讯御剑齐出，直接升起护山大阵横空围杀！',
+    dialogue:'【宗门长老】狂徒止步！此女本是毫无灵根的凡胎，竟敢坏我仙凡铁律、辱我宗门长老！速速束手就擒，否则大阵格杀勿论！',
+    cue:'呼应原版 A 线红柱灰瓦宗门建筑，因果顺理成章、毫不突兀！' },
+  { id:'P17', act:'第五幕·云海旧仙门', title:'护妻身侧 · 一袖扫碎万柄飞剑', img:'panels/P17_sleeve_shatters_swords.png', done:true,
     narration:'你牵着小禾步子都没停，只漫不经心一挥袖，护山大阵与漫天飞剑尽作流萤。',
     dialogue:'（清脆兵刃碎裂音效 + 微震动特效）',
     cue:'左侧仙服小禾安稳观望，右下角前景广袖横扫化金光破万剑。' },
-  { id:'P18', act:'第五幕·携妻闹天宫', title:'一指裂天门 · 旧律当众作废', img:'panels/P18_splitting_immortal_gate.png', done:true,
-    narration:'一道清光冲天而起，矗立千年的山门石牌坊当众裂作两半。',
-    dialogue:'【你】既然旧规矩容不下她，那这规矩，今日便别留了。',
-    cue:'“带着老婆大闹天宫”最炸裂名场面！' },
-  { id:'P19', act:'第五幕·携妻闹天宫', title:'九霄紫雷降世 · 旧劫重临', img:'panels/P19_nine_heavens_purple_lightning.png', done:true,
+  { id:'P18', act:'第五幕·云海旧仙门', title:'一指裂山门 · 旧律当众作废', img:'panels/P18_splitting_immortal_gate.png', done:true,
+    narration:'一道清光冲天而起，矗立千年的旧仙门石牌坊当众裂作两半。',
+    dialogue:'【你】是你们先拿“仙凡有别”拦路拔剑——那这旧规矩，今日便别留了。',
+    cue:'对方先动杀心围攻，主角顺手劈碎旧山门立威，爽感与格局双重拉满！' },
+  { id:'P19', act:'第五幕·云海旧仙门', title:'九霄紫雷降世 · 旧劫重临', img:'panels/P19_nine_heavens_purple_lightning.png', done:true,
     narration:'苍穹震怒，曾让旧日里的你骨碎筋折的九霄紫雷轰然压下。',
     dialogue:'【小禾】阿凡哥……这雷好凶，咱们没事吧？',
     cue:'直接呼应原版 A 线第 16 镜九霄紫白神雷！' },
-  { id:'P20', act:'第五幕·携妻闹天宫', title:'掌托神雷 · 化雷海为漫天花路', img:'panels/P20_lightning_turns_to_petals.png', done:true,
+  { id:'P20', act:'第五幕·云海旧仙门', title:'掌托神雷 · 化雷海为漫天花路', img:'panels/P20_lightning_turns_to_petals.png', done:true,
     narration:'你笑着抬手一拂，狂暴紫雷竟温顺散开，化作漫天金雨与流光花瓣，在云端铺出通天大道。',
     dialogue:'【你】不过是一场烟花罢了。看好了，别眨眼。',
     cue:'炸雷骤停转清风花雨，全片神性诗意巅峰！' },
-  { id:'P21', act:'第五幕·携妻闹天宫', title:'旧仙门鸦雀无声 · 小禾莞尔回眸', img:'panels/P21_xiaohe_laughs_above_humbled_sect.png', done:true,
+  { id:'P21', act:'第五幕·云海旧仙门', title:'旧仙门鸦雀无声 · 小禾莞尔回眸', img:'panels/P21_xiaohe_laughs_above_humbled_sect.png', done:true,
     narration:'身后是鸦雀无声、道心碎裂的旧仙门，从此天地间再无人敢提“仙凡有别”。',
     dialogue:'【小禾】噗嗤……阿凡哥，原来天上的雷，也没那么吓人嘛！',
     cue:'远景裂开的千年石门与俯首众长老，近景小禾掩唇轻笑弯眼回眸。' },
@@ -256,7 +260,7 @@ const panels = [
     dialogue:'（无声胜有声的温柔牵手特写）',
     cue:'第一人称前景双手十指相扣，背景柔焦星河云海。' },
   { id:'P24', act:'第六幕·终章星海', title:'终章定格 · 星海回眸', img:'panels/P24_finale_starry_smile.png', done:true,
-    narration:'（停留 3 秒温柔淡出，字幕：仙凡有别？——道不在题中 · 剧终）',
+    narration:'（停留 3 秒温柔淡出，字幕：《爽！——仙凡有别，这一次我来制作真结局！》第一话 · 剧终）',
     dialogue:'【小禾】阿凡哥，天这么大……咱们接下来，先去哪儿呀？ / 【你】天大地大，你想去哪儿，我们就去哪儿。',
     cue:'终章定格近景，小禾在九天星海之下笑得自由而灿烂。' }
 ];
@@ -280,6 +284,7 @@ const bubbleMap = {
   P13:'export_with_bubbles_1080x1620/14_reaching_hand_to_xiaohe.jpg',
   P14:'export_with_bubbles_1080x1620/15_xiaohe_immortal_transformation.jpg',
   P15:'export_with_bubbles_1080x1620/16_floating_above_village.jpg',
+  P15b:'export_with_bubbles_1080x1620/16b_white_immortal_summons_sect.jpg',
   P16:'export_with_bubbles_1080x1620/17_old_immortal_sect_gate.jpg',
   P17:'export_with_bubbles_1080x1620/18_sleeve_shatters_swords.jpg',
   P18:'export_with_bubbles_1080x1620/19_splitting_immortal_gate.jpg',
