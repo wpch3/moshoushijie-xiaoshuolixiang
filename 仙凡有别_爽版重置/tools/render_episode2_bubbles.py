@@ -209,7 +209,7 @@ PANELS_SPEC = [
         ("narr", ["仙鹤绕松，玉瀑垂云。", "往后岁岁年年，再不会有屋朽墙倾、风吹雨淋。"], 540, 1580, {"anchor": "bc", "font_size": 32}),
     ]),
     ("E2_04_palace_veranda_flatbread.png", "04_palace_veranda_flatbread.jpg", [
-        ("bubble", ["阿凡哥，快尝尝！", "用仙府泉水烙的大圆饼，", "好像比从前还香呢！"], 285, 195, (445, 395), {"font_size": 26, "pad_x": 50, "pad_y": 32}),
+        ("bubble", ["阿凡哥，快尝尝！", "用仙府泉水烙的大圆饼，", "好像比从前还香呢！"], 260, 140, (440, 385), {"font_size": 25, "pad_x": 46, "pad_y": 28}),
         ("pov", ["嗯，天上地下的山珍海味，", "都比不上你烙的这一口。"], 540, 1485, {"font_size": 33}),
     ]),
     ("E2_05_starlit_wedding_prep.png", "05_starlit_wedding_prep.jpg", [

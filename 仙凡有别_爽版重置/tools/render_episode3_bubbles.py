@@ -258,7 +258,7 @@ PANELS_SPEC = [
         ("pov", ["飘去明天，飘去往后的岁岁年年。"], 375, 1495, {"font_size": 33, "pad_y": 20}),
     ]),
     ("E3_16_trilogy_grand_finale.png", "16_trilogy_grand_finale.jpg", [
-        ("bubble", ["阿凡哥，有你在真好呀。"], 540, 108, None, {"font_size": 34, "pad_x": 66, "pad_y": 26}),
+        ("bubble", ["阿凡哥，有你在真好呀。"], 540, 86, None, {"font_size": 32, "pad_x": 60, "pad_y": 22}),
         ("narr", ["从村口一念破局，到九天云端相守——", "这一世，再无痛处，唯有圆满。"], 540, 1578, {"anchor": "bc", "font_size": 32}),
     ]),
 ]
