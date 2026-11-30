@@ -323,7 +323,7 @@ PANELS_SPEC = [
         ("bubble", ["阿凡哥，走快点呀！", "天黑前我还要给你做晚饭呢！"], 600, 1455, (550, 1255), {"font_size": 31, "pad_x": 52, "pad_y": 32}),
     ]),
     ("P11_evil_cultivator_arrives.png", "09_evil_cultivator_arrives.jpg", [
-        ("narr", ["暮色刚落，村口栅栏外却骤然闯来一名负伤邪修——", "煞气冲天，阴冷目光瞬间锁死了你们二人。"], 28, 28, {"anchor": "tl", "font_size": 30}),
+        ("narr", ["就在昨夜暮色刚落时，村口栅栏外骤然闯来一名负伤邪修——", "煞气冲天，阴冷目光瞬间锁死了你们二人。"], 28, 28, {"anchor": "tl", "font_size": 29}),
         ("bubble", ["哈哈哈哈！天助老夫！", "这凡村里竟藏着灵根苗子！", "待本座抽干精血，补全道基——"], 540, 1410, (520, 1150), {"font_size": 30, "pad_x": 58, "pad_y": 36}),
     ]),
     ("P12_one_flick_annihilates_evil.png", "10_one_flick_annihilates_evil.jpg", [
@@ -331,7 +331,7 @@ PANELS_SPEC = [
         ("narr", ["没有苦战，没有险象环生。", "足以倾覆一座凡村的修仙恶徒，", "在你指尖，连轻轻一弹都接不住。"], 38, 1578, {"anchor": "bl", "font_size": 32}),
     ]),
     ("P08_white_immortal_descends.png", "11_white_immortal_descends.jpg", [
-        ("narr", ["次日清晨，云端落下一位白发仙人。", "目光扫过身旁的小禾，他居高临下，落下一道冰冷判词。"], 540, 30, {"anchor": "tc", "font_size": 30}),
+        ("narr", ["次日清晨，便是今日——云端果然落下一位白发仙人。", "目光扫过身旁的小禾，他居高临下，落下一道冰冷判词。"], 540, 30, {"anchor": "tc", "font_size": 30}),
         ("bubble", ["小子，你身具灵根，合该随老夫入宗。", "至于你身旁这村女——全无半点灵根，", "乃彻底凡胎，注定一生无缘仙道。", "仙凡有别，当断则断。"], 540, 1155, (540, 825), {"font_size": 29, "pad_x": 62, "pad_y": 42}),
     ]),
     ("P09_sky_trembles_xiaohe_curious.png", "12_sky_trembles_xiaohe_curious.jpg", [
@@ -390,7 +390,7 @@ PANELS_SPEC = [
         ("narr", ["曾经那条怎么选都是痛的死局，", "如今终于由你亲手写下了新的开头。"], 540, 1565, {"anchor": "bc", "font_size": 35}),
     ]),
     ("P24_finale_starry_smile.png", "25_finale_starry_smile.jpg", [
-        ("bubble", ["阿凡哥，天这么大……", "咱们接下来，先去哪儿呀？"], 540, 112, None, {"font_size": 29, "pad_x": 50, "pad_y": 26}),
+        ("bubble", ["阿凡哥，天这么大……", "咱们接下来，先去哪儿呀？"], 540, 86, None, {"font_size": 27, "pad_x": 48, "pad_y": 22}),
         ("pov", ["天大地大。", "你想去哪儿，我们就去哪儿。"], 540, 1500, {"font_size": 34, "pad_y": 18}),
     ]),
 ]
