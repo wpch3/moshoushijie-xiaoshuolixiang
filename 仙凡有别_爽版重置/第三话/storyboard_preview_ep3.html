@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《爽！——仙凡有别，这一次我来制作真结局！》第三话 · 分镜预览（9/16 已通过防偏移 QA）</title>
+<title>《爽！——仙凡有别，这一次我来制作真结局！》第三话 · 三部曲大结局工作台（16/16）</title>
 <style>
   :root { --bg:#121318; --card:#1b1d25; --line:#2c3040; --gold:#e7c88a; --text:#ece8df; --muted:#9ea3b4; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:24px 28px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#1d202b,#121318); }
+  header { padding:26px 28px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#1d202b,#121318); }
   h1 { margin:0 0 8px; font-size:22px; color:var(--gold); }
   .meta { color:var(--muted); font-size:14px; line-height:1.65; }
+  .bar { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .btn { cursor:pointer; padding:8px 16px; border-radius:8px; border:1px solid #d9b974; background:rgba(255,255,255,0.06); color:#eee; font-weight:600; font-size:13px; }
+  .btn.active { background:#a67c3b; color:#fff; }
+  .pill { font-size:12px; padding:5px 12px; border-radius:999px; background:#232735; border:1px solid #353b4f; color:var(--gold); }
   main { max-width:1360px; margin:0 auto; padding:24px; }
   h2 { margin:28px 0 14px; font-size:18px; color:var(--gold); border-left:3px solid var(--gold); padding-left:10px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
   .card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; background:#0d0e12; cursor:zoom-in; }
-  .placeholder { width:100%; aspect-ratio:2/3; display:flex; align-items:center; justify-content:center; padding:18px; text-align:center; background:#161820; color:var(--muted); font-size:13px; border-bottom:1px dashed var(--line); }
   .info { padding:12px 14px; }
   .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#292d3b; color:var(--gold); margin-bottom:6px; }
-  .tag.todo { color:#9ea3b4; }
   .title { font-weight:600; font-size:14px; margin-bottom:6px; }
   .script { font-size:12.5px; color:#c8ccd8; line-height:1.55; }
   .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:99; padding:20px; cursor:zoom-out; }
@@ -29,10 +31,16 @@
 </head>
 <body>
 <header>
-  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第三话：东海日出与重返故村（进度 9 / 16）</h1>
+  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第三话：东海日出与重返故村（16 / 16 三部曲终版完成 ✅）</h1>
   <div class="meta">
-    方向二（东海破晓 · 昆仑折雪莲 · 月舟星河）+ 方向一（重返桃源故村 · 吹散 A/B/C 三世旧梦遗憾）自然二合一！<br />
-    已执行严苛防画风偏移 QA：全部 9 张均严格锁定 <code>anchor_02_xiaohe_immortal.png</code> 细腻黑线与清透淡彩水彩，且 <code>E3_04</code> 起稳定延续发间温玉雪莲细节；剩余 7 镜（<code>E3_10</code>–<code>E3_16</code>）及全 16 页漫画对话框成片将于下一轮一次性收官！
+    方向二（东海日出 · 昆仑折雪莲 · 月舟星河）+ 方向一（重返桃源故村 · 拂袖吹散前作 A/B/C 三世旧梦遗憾）自然融合！<br />
+    全 16 镜严格通过防画风偏移拼图审计（100% 锁定细腻黑线淡彩 + 温玉雪莲发饰连贯细节）与漫画气泡零脸部遮挡目检！
+  </div>
+  <div class="bar">
+    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（16页）</button>
+    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（16页）</button>
+    <span class="pill">分辨率：1080×1620（三话全系列共 64 页成片）</span>
+    <span class="pill">导出目录：export_with_bubbles_1080x1620/ &amp; export_ready_1080x1620/</span>
   </div>
 </header>
 <main id="app"></main>
@@ -40,59 +48,76 @@
 <script>
 const acts = [
   {
-    name: "第一幕｜东海破晓 · 龙王迎驾与昆仑折莲（4 / 4 已通过 QA ✅）",
+    name: "第一幕｜东海破晓 · 龙王迎驾与昆仑折莲（4 / 4 终版完成 ✅）",
     items: [
-      ["E3_01", "晨曦出发 · 携妻踏云赴东海", "panels/E3_01_departing_for_east_sea.png", "「阿凡哥，快走呀！听说东海的日出可亮啦！」"],
-      ["E3_02", "东海龙宫敬畏迎驾 · 龙王捧珠列队海面", "panels/E3_02_dragon_king_welcoming.png", "东海龙王捧珠伏海迎驾：「免了，我们只是顺路看个日出，别挡着太阳。」"],
-      ["E3_03", "金乌破晓 · 云礁并肩看东海日出", "panels/E3_03_east_sea_sunrise_together.png", "「阿凡哥你看，海面都在发光呢！比我梦里见过的还要好看百倍！」"],
-      ["E3_04", "昆仑瑶池 · 飞雪玉池随手折雪莲簪发", "panels/E3_04_kunlun_snow_lotus_hairpin.png", "「这雪莲清清凉凉的，配你正好。」「那我可要戴一辈子，绝对不摘下来！」"]
+      ["E3_01", "晨曦出发 · 携妻踏云赴东海", "01_departing_for_east_sea.jpg", "「阿凡哥，快走呀！听说东海的日出可亮啦，去晚了太阳公公就要爬高啦！」"],
+      ["E3_02", "东海龙宫敬畏迎驾 · 龙王捧珠列队海面", "02_dragon_king_welcoming.jpg", "东海龙王捧珠伏海迎驾：「免了。我们只是顺路看个日出，别挡着太阳。」"],
+      ["E3_03", "金乌破晓 · 云礁并肩看东海日出", "03_east_sea_sunrise_together.jpg", "「阿凡哥你看，海面都在发光呢！比我梦里见过的还要好看百倍！」"],
+      ["E3_04", "昆仑瑶池 · 飞雪玉池随手折雪莲簪发", "04_kunlun_snow_lotus_hairpin.jpg", "「这昆仑雪莲清清凉凉的，配你正好。」「嘿嘿……那我可要戴一辈子，绝对不摘下来！」"]
     ]
   },
   {
-    name: "第二幕｜人间桃源 · 重返焕然一新的故村（4 / 4 已通过 QA ✅）",
+    name: "第二幕｜人间桃源 · 重返焕然一新的故村（4 / 4 终版完成 ✅）",
     items: [
-      ["E3_05", "归心似箭 · 俯瞰云下故土炊烟", "panels/E3_05_thinking_of_home_village.png", "「阿凡哥……咱们许久没回老村子看看啦，顺路下去逛一逛好不好？」"],
-      ["E3_06", "重落村口 · 昔日贫村已成丰饶桃源", "panels/E3_06_village_reborn_paradise.png", "昔日泥路化青石桃林，茅屋变瓦房、稻浪翻金，新仙道早已无声润泽故土。"],
-      ["E3_07", "乡亲安乐 · 桃花树下的烟火欢声", "panels/E3_07_xiaohe_happy_watching_villagers.png", "「阿凡哥你看，大家现在都过得这么好……我心里真欢喜！」"],
-      ["E3_08", "走回村口分岔路 · 旧日命运原点", "panels/E3_08_returning_to_fate_crossroads.png", "走回故事起点的村口分岔路，清风中忽起一缕银灰水墨雾痕。"]
+      ["E3_05", "归心似箭 · 俯瞰云下故土炊烟", "05_thinking_of_home_village.jpg", "「阿凡哥……咱们许久没回老村子看看啦。顺路下去逛一逛，好不好？」"],
+      ["E3_06", "重落村口 · 昔日贫村已成丰饶桃源", "06_village_reborn_paradise.jpg", "昔日泥路化青石桃林，茅屋变瓦房、稻浪翻金，新仙道早已如春雨润泽故土。"],
+      ["E3_07", "乡亲安乐 · 桃花树下的烟火欢声", "07_xiaohe_happy_watching_villagers.jpg", "「阿凡哥你看，大家现在都过得这么好……我心里真欢喜！」"],
+      ["E3_08", "走回村口分岔路 · 旧日命运原点", "08_returning_to_fate_crossroads.jpg", "走回故事起点的村口分岔路，清风中忽起几道淡淡的银灰水墨雾痕。"]
     ]
   },
   {
-    name: "第三幕 & 第四幕｜吹散三世旧梦 · 月舟星河大结局（E3_09 ✅；E3_10–16 下轮收官 ⏳）",
+    name: "第三幕｜抚平三世旧梦 · 彻底释怀所有刀子（5 / 5 终版完成 ✅）",
     items: [
-      ["E3_09", "风起时影 · 前作 A/B/C 三世旧梦浮现半空", "panels/E3_09_echoes_of_three_old_fates.png", "荒草孤碑、雨夜空路、独望云海的老去背影——三条旧死局残梦在风中浮现。"],
-      ["E3_10", "小禾微怔 · 莫名泛起一丝酸楚", null, "「阿凡哥……为什么心里忽然空落落的，好像差点就要永远失去你了……」"],
-      ["E3_11", "拂袖散残梦 · 三世遗憾尽化漫天桃花萤火", null, "「都是些早就作废的旧梦罢了。有我在，那些事一辈子都不会发生。」"],
-      ["E3_12", "旧梦尽散 · 村口只余满目春风暖阳", null, "漫天花雨落地，阴霾散尽，小禾展颜欢笑紧紧挽住你的手臂。"],
-      ["E3_13", "故居新院 · 晚霞下热气腾腾的家常晚饭", null, "修葺一新的老屋小院，一桌热腾腾家常菜与金黄大圆饼。"],
-      ["E3_14", "告别故村 · 万家灯火升入夜空", null, "牵手重返云海，下方故村亮起温暖安宁的万家灯火与天灯。"],
-      ["E3_15", "月舟泛星河 · 并肩放飞长明灯", null, "同乘流云弯舟泛行星河，放飞一盏飘向岁岁年年的暖光天灯。"],
-      ["E3_16", "三部曲大结局定格 · 执手笑看山河星海", null, "「阿凡哥，有你在真好呀。」全系列圆满完结。"]
+      ["E3_09", "风起时影 · 前作 A/B/C 三世旧梦浮现半空", "09_echoes_of_three_old_fates.jpg", "荒草孤碑、冷雨空路、白发独望云海的老去背影——三条旧死局残梦在风中浮现。"],
+      ["E3_10", "小禾微怔 · 莫名泛起一丝酸楚", "10_xiaohe_senses_old_sorrow.jpg", "「阿凡哥……为什么心里忽然空落落的，好像差点就要永远失去你了……」"],
+      ["E3_11", "拂袖散残梦 · 三世遗憾尽化漫天桃花萤火", "11_dispersing_old_dreams_into_petals.jpg", "「都是些早就作废的旧梦罢了。有我在，那些事，一辈子都不会发生。」"],
+      ["E3_12", "旧梦尽散 · 村口只余满目春风暖阳", "12_xiaohe_relieved_smile_sunlight.jpg", "「嗯！那些难过的梦，再也不会回来啦！」"],
+      ["E3_13", "故居新院 · 晚霞下热气腾腾的家常晚饭", "13_home_courtyard_dinner.jpg", "「不管走过多少九重天、看过多少东海日出，回到小院吃口热饭，还是最踏实呀。」"]
+    ]
+  },
+  {
+    name: "第四幕｜月舟星河 · 万家灯火与三部曲大结局（3 / 3 终版完成 ✅）",
+    items: [
+      ["E3_14", "告别故村 · 万家灯火升入夜空", "14_leaving_village_lantern_night.jpg", "夜幕降临重返云海，脚下故村亮起温暖安宁的万家灯火与点点天灯。"],
+      ["E3_15", "月舟泛星河 · 并肩放飞长明灯", "15_moon_boat_starry_river.jpg", "「阿凡哥，你说咱们这盏灯会飘到哪儿去呀？」「飘去明天，飘去往后的岁岁年年。」"],
+      ["E3_16", "三部曲大结局定格 · 执手笑看山河星海", "16_trilogy_grand_finale.jpg", "「阿凡哥，有你在真好呀。」——《爽！——仙凡有别，这一次我来制作真结局！》全系列圆满完结。"]
     ]
   }
 ];
+
+let mode = "bubble";
 const app = document.getElementById("app");
 const lb = document.getElementById("lb");
 const lbImg = document.getElementById("lb-img");
-for (const act of acts) {
-  const h = document.createElement("h2");
-  h.textContent = act.name;
-  app.appendChild(h);
-  const g = document.createElement("div");
-  g.className = "grid";
-  for (const [id, title, img, desc] of act.items) {
-    const c = document.createElement("div");
-    c.className = "card";
-    if (img) {
-      c.innerHTML = `<img src="${img}" alt="${id}" /><div class="info"><span class="tag">${id} · 已通过防偏移 QA</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
-      c.querySelector("img").onclick = () => { lbImg.src = img; lb.classList.add("open"); };
-    } else {
-      c.innerHTML = `<div class="placeholder">${id}<br/>下一轮一次收官 + 全套对话框合成</div><div class="info"><span class="tag todo">${id} · 待生成</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+
+function render() {
+  app.innerHTML = "";
+  const dir = mode === "bubble" ? "export_with_bubbles_1080x1620/" : "export_ready_1080x1620/";
+  for (const act of acts) {
+    const h = document.createElement("h2");
+    h.textContent = act.name;
+    app.appendChild(h);
+    const g = document.createElement("div");
+    g.className = "grid";
+    for (const [id, title, fname, desc] of act.items) {
+      const src = dir + fname;
+      const c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">${id} · ${mode === "bubble" ? "💬 带对话框成片" : "🎨 无字纯净原画"}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+      c.querySelector("img").onclick = () => { lbImg.src = src; lb.classList.add("open"); };
+      g.appendChild(c);
     }
-    g.appendChild(c);
+    app.appendChild(g);
   }
-  app.appendChild(g);
 }
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("btn-bub").classList.toggle("active", m === "bubble");
+  document.getElementById("btn-raw").classList.toggle("active", m === "clean");
+  render();
+}
+render();
 </script>
 </body>
 </html>
