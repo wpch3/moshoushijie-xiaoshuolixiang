@@ -2,7 +2,7 @@
 """
 《爽！——仙凡有别，这一次我来制作真结局！》第三话（东海日出与重返故村 · 三部曲大结局）
 漫画对话框与台词自动排版合成工具（16 页完整成片版 + 16 页无字纯净原画版）
-严格复刻前作原视频及第一、二话的统一视觉规范（2x 超采样抗锯齿）。
+采用精确椭圆包含求解器（零文字溢出）+ 标准 Web 基线 JPG 导出。
 """
 
 import os
@@ -47,13 +47,57 @@ def draw_centered_lines(draw, lines, font, cx, top_y, line_gap, fill=(24, 24, 24
         y += lh + line_gap
 
 
+def fit_ellipse_bubble(draw, lines, font_size, pad_x, pad_y, max_w_px=W - 44):
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(10, fs * 0.38) * SCALE)
+        max_tw, th, widths, heights = measure_lines(draw, lines, font, gap)
+
+        rx = max_tw / 2 + pad_x * SCALE
+        ry = th / 2 + pad_y * SCALE
+        safe_x = 20 * SCALE
+        safe_y = 14 * SCALE
+
+        y_cursor = -th / 2
+        worst_e = 0.0
+        for lw, lh in zip(widths, heights):
+            x_half = lw / 2 + safe_x
+            y_outer = max(abs(y_cursor - safe_y), abs(y_cursor + lh + safe_y))
+            e = (x_half / rx) ** 2 + (y_outer / ry) ** 2
+            if e > worst_e:
+                worst_e = e
+            y_cursor += lh + gap
+
+        if worst_e > 0.86:
+            scale_up = math.sqrt(worst_e / 0.82)
+            rx *= scale_up
+            ry *= scale_up
+
+        if 2 * rx <= max_w_px * SCALE:
+            y_cursor = -th / 2
+            for lw, lh in zip(widths, heights):
+                x_half = lw / 2 + safe_x
+                y_outer = max(abs(y_cursor - safe_y), abs(y_cursor + lh + safe_y))
+                assert (x_half / rx) ** 2 + (y_outer / ry) ** 2 <= 0.88, f"Overflow on {lines}"
+                y_cursor += lh + gap
+            return font, gap, th, rx, ry, fs
+        fs -= 1
+    raise RuntimeError(f"Could not fit bubble text cleanly: {lines}")
+
+
 def draw_narration_box(overlay, lines, x, y, font_size=33, pad_x=26, pad_y=20, anchor="tl"):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(13 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    bw = tw + pad_x * 2 * SCALE
-    bh = th + pad_y * 2 * SCALE
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(11, fs * 0.40) * SCALE)
+        tw, th, _, _ = measure_lines(draw, lines, font, gap)
+        bw = tw + pad_x * 2 * SCALE
+        bh = th + pad_y * 2 * SCALE
+        if bw <= (W - 48) * SCALE:
+            break
+        fs -= 1
 
     if anchor == "tl":
         x0, y0 = x * SCALE, y * SCALE
@@ -84,11 +128,16 @@ def draw_narration_box(overlay, lines, x, y, font_size=33, pad_x=26, pad_y=20, a
 
 def draw_pov_dialogue_box(overlay, lines, cx, cy, font_size=33, pad_x=32, pad_y=22):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(13 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    bw = tw + pad_x * 2 * SCALE
-    bh = th + pad_y * 2 * SCALE
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(11, fs * 0.40) * SCALE)
+        tw, th, _, _ = measure_lines(draw, lines, font, gap)
+        bw = tw + pad_x * 2 * SCALE
+        bh = th + pad_y * 2 * SCALE
+        if bw <= (W - 56) * SCALE:
+            break
+        fs -= 1
 
     margin = 28 * SCALE
     x0 = max(margin, min(cx * SCALE - bw / 2, W * SCALE - margin - bw))
@@ -107,11 +156,7 @@ def draw_pov_dialogue_box(overlay, lines, cx, cy, font_size=33, pad_x=32, pad_y=
 
 def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, pad_x=66, pad_y=36):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(12 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    rx = tw / 2 + pad_x * SCALE
-    ry = th / 2 + pad_y * SCALE
+    font, gap, th, rx, ry, _ = fit_ellipse_bubble(draw, lines, font_size, pad_x, pad_y)
 
     margin = 20 * SCALE
     scx = max(margin + rx, min(cx * SCALE, W * SCALE - margin - rx))
@@ -125,7 +170,7 @@ def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, p
     if tail_target is not None:
         tx, ty = tail_target[0] * SCALE, tail_target[1] * SCALE
         ang = math.atan2(ty - scy, tx - scx)
-        spread = 0.22
+        spread = 0.20
         b1x = scx + rx * 0.72 * math.cos(ang - spread)
         b1y = scy + ry * 0.72 * math.sin(ang - spread)
         b2x = scx + rx * 0.72 * math.cos(ang + spread)
@@ -146,27 +191,31 @@ def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, p
     draw_centered_lines(draw, lines, font, scx, scy - th / 2, gap)
 
 
+def save_web_jpg(img_rgb, path):
+    img_rgb.save(path, "JPEG", quality=92, subsampling=2, optimize=True)
+
+
 PANELS_SPEC = [
     ("E3_01_departing_for_east_sea.png", "01_departing_for_east_sea.jpg", [
         ("narr", ["翌日清晨，霞光初透云海。", "你刚牵起小禾的手，她便兴冲冲指向东方天际。"], 28, 28, {"anchor": "tl", "font_size": 31}),
-        ("bubble", ["阿凡哥，快走呀！", "听说东海的日出可亮啦，", "去晚了太阳公公就要爬高啦！"], 345, 1425, (530, 1185), {"font_size": 29, "pad_x": 64, "pad_y": 36}),
+        ("bubble", ["阿凡哥，快走呀！", "听说东海的日出可亮啦，", "去晚了太阳公公就要爬高啦！"], 345, 1425, (530, 1185), {"font_size": 28, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E3_02_dragon_king_welcoming.png", "02_dragon_king_welcoming.jpg", [
         ("narr", ["刚踏入东海云空，碧波骤然分作两道——", "老东海龙王竟率满宫水族诚惶诚恐捧着明珠伏海迎驾。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("bubble", ["小龙不知尊上与仙子大驾光临！", "已备下龙宫夜明珠百斛，恭请二位入宫一叙！"], 540, 1345, (540, 1150), {"font_size": 28, "pad_x": 68, "pad_y": 34}),
+        ("bubble", ["小龙不知尊上与仙子大驾光临！", "已备下龙宫夜明珠百斛，恭请二位入宫一叙！"], 540, 1345, (540, 1150), {"font_size": 27, "pad_x": 64, "pad_y": 34}),
         ("pov", ["免了。我们只是顺路看个日出，别挡着太阳。"], 540, 1525, {"font_size": 31, "pad_y": 18}),
     ]),
     ("E3_03_east_sea_sunrise_together.png", "03_east_sea_sunrise_together.jpg", [
         ("narr", ["遣散了浩荡龙宫仪仗，你们并肩坐在云海环绕的青石海礁上，", "静静看着一轮淡金朝阳跃出海面。"], 540, 26, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
-        ("bubble", ["阿凡哥你看，海面都在发光呢！", "比我梦里见过的还要好看百倍！"], 345, 1455, (560, 1175), {"font_size": 29, "pad_x": 64, "pad_y": 34}),
+        ("bubble", ["阿凡哥你看，海面都在发光呢！", "比我梦里见过的还要好看百倍！"], 345, 1455, (560, 1175), {"font_size": 28, "pad_x": 62, "pad_y": 34}),
     ]),
     ("E3_04_kunlun_snow_lotus_hairpin.png", "04_kunlun_snow_lotus_hairpin.jpg", [
         ("pov", ["这昆仑雪莲清清凉凉的，配你正好。"], 540, 108, {"font_size": 32, "pad_y": 18}),
-        ("bubble", ["嘿嘿……那我可要戴一辈子，", "绝对不摘下来！"], 385, 1465, (505, 1210), {"font_size": 30, "pad_x": 62, "pad_y": 32}),
+        ("bubble", ["嘿嘿……那我可要戴一辈子，", "绝对不摘下来！"], 385, 1465, (505, 1210), {"font_size": 29, "pad_x": 60, "pad_y": 32}),
     ]),
     ("E3_05_thinking_of_home_village.png", "05_thinking_of_home_village.jpg", [
         ("narr", ["踏云归途经过熟悉的青翠山谷，小禾望着云下袅袅炊烟，眼底泛起温柔怀念。"], 540, 14, {"anchor": "tc", "font_size": 26, "pad_x": 18, "pad_y": 11}),
-        ("bubble", ["阿凡哥……咱们许久没回老村子看看啦。", "顺路下去逛一逛，好不好？"], 540, 1455, (540, 1190), {"font_size": 29, "pad_x": 66, "pad_y": 34}),
+        ("bubble", ["阿凡哥……咱们许久没回老村子看看啦。", "顺路下去逛一逛，好不好？"], 540, 1455, (540, 1190), {"font_size": 28, "pad_x": 62, "pad_y": 34}),
     ]),
     ("E3_06_village_reborn_paradise.png", "06_village_reborn_paradise.jpg", [
         ("narr", ["落回故村，昔日荒凉泥路早已铺上青石、开满桃花；", "茅草陋室化作整洁瓦房，稻浪翻金，风调雨顺。"], 540, 26, {"anchor": "tc", "font_size": 30}),
@@ -174,7 +223,7 @@ PANELS_SPEC = [
     ]),
     ("E3_07_xiaohe_happy_watching_villagers.png", "07_xiaohe_happy_watching_villagers.jpg", [
         ("narr", ["桃花树下，乡亲们满载丰收而归，孩童在暖阳里追逐彩蝶，", "再无人受灾荒与仙凡欺压之苦。"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
-        ("bubble", ["阿凡哥你看，大家现在都过得这么好……", "我心里真欢喜！"], 540, 1465, (520, 1185), {"font_size": 29, "pad_x": 66, "pad_y": 34}),
+        ("bubble", ["阿凡哥你看，大家现在都过得这么好……", "我心里真欢喜！"], 540, 1465, (520, 1185), {"font_size": 28, "pad_x": 62, "pad_y": 34}),
     ]),
     ("E3_08_returning_to_fate_crossroads.png", "08_returning_to_fate_crossroads.jpg", [
         ("narr", ["牵着手漫步到村口那条熟悉的分岔路口——", "正是当年一切命运开始的起点。"], 28, 28, {"anchor": "tl", "font_size": 31}),
@@ -182,11 +231,11 @@ PANELS_SPEC = [
     ]),
     ("E3_09_echoes_of_three_old_fates.png", "09_echoes_of_three_old_fates.jpg", [
         ("narr", ["银灰雾气化作三道模糊而孤寂的旧日残影——", "荒草孤碑、冷雨空路、白发独望云海的老去背影。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("narr", ["那是被你亲手改写之前，", "三条无论怎么选都注定阴阳两隔的旧梦余烬。"], 540, 1580, {"anchor": "bc", "font_size": 31}),
+        ("narr", ["那是被你亲手改写之前，", "三条原本注定阴阳两隔的旧梦余烬。"], 540, 1580, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E3_10_xiaohe_senses_old_sorrow.png", "10_xiaohe_senses_old_sorrow.jpg", [
         ("narr", ["小禾怔怔望着那片恍若隔世的灰暗残影，", "眼眶莫名微微泛红，下意识攥紧了你的衣袖。"], 28, 28, {"anchor": "tl", "font_size": 30}),
-        ("bubble", ["阿凡哥……我明明不记得那些事，", "可为什么心里忽然空落落的，", "好像……差点就要永远失去你了……"], 425, 1435, (490, 1170), {"font_size": 28, "pad_x": 68, "pad_y": 36}),
+        ("bubble", ["阿凡哥……我明明不记得那些事，", "可为什么心里忽然空落落的，", "好像……差点就要永远失去你了……"], 425, 1425, (490, 1160), {"font_size": 27, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E3_11_dispersing_old_dreams_into_petals.png", "11_dispersing_old_dreams_into_petals.jpg", [
         ("narr", ["你握紧她温热的手，对着半空那三道旧梦残影轻轻一拂袖——", "所有悲欢遗憾刹那碎作漫天暖金萤火与桃花瓣，彻底消散！"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
@@ -194,18 +243,18 @@ PANELS_SPEC = [
     ]),
     ("E3_12_xiaohe_relieved_smile_sunlight.png", "12_xiaohe_relieved_smile_sunlight.jpg", [
         ("narr", ["漫天花雨落地，阴霾散尽，", "村口只剩最明媚干净的阳光与春风。"], 28, 28, {"anchor": "tl", "font_size": 31}),
-        ("bubble", ["嗯！那些难过的梦，", "再也不会回来啦！"], 345, 1465, (495, 1185), {"font_size": 31, "pad_x": 62, "pad_y": 32}),
+        ("bubble", ["嗯！那些难过的梦，", "再也不会回来啦！"], 345, 1465, (495, 1185), {"font_size": 30, "pad_x": 60, "pad_y": 32}),
     ]),
     ("E3_13_home_courtyard_dinner.png", "13_home_courtyard_dinner.jpg", [
         ("narr", ["傍晚回到修葺一新的老屋小院，", "一桌热气腾腾的家常菜与金黄大圆饼香气扑鼻。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("bubble", ["不管走过多少九重天、看过多少东海日出，", "回到小院吃口热饭，还是最踏实呀。"], 540, 1475, None, {"font_size": 28, "pad_x": 68, "pad_y": 32}),
+        ("bubble", ["不管走过多少九重天、看过多少东海日出，", "回到小院吃口热饭，还是最踏实呀。"], 540, 1475, None, {"font_size": 27, "pad_x": 64, "pad_y": 32}),
     ]),
     ("E3_14_leaving_village_lantern_night.png", "14_leaving_village_lantern_night.jpg", [
         ("narr", ["夜幕降临，你们携手轻踏晚风重返云海。"], 28, 28, {"anchor": "tl", "font_size": 32}),
         ("narr", ["脚下故村亮起绵延万里的暖黄灯火，", "点点祈福天灯悠悠升入星河。"], 365, 1580, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E3_15_moon_boat_starry_river.png", "15_moon_boat_starry_river.jpg", [
-        ("bubble", ["阿凡哥，你说咱们这盏灯，", "会飘到哪儿去呀？"], 335, 225, (435, 495), {"font_size": 30, "pad_x": 60, "pad_y": 32}),
+        ("bubble", ["阿凡哥，你说咱们这盏灯，", "会飘到哪儿去呀？"], 335, 225, (435, 495), {"font_size": 29, "pad_x": 58, "pad_y": 32}),
         ("pov", ["飘去明天，飘去往后的岁岁年年。"], 375, 1495, {"font_size": 33, "pad_y": 20}),
     ]),
     ("E3_16_trilogy_grand_finale.png", "16_trilogy_grand_finale.jpg", [
@@ -222,7 +271,7 @@ def export_clean_and_render():
         out_path = os.path.join(OUT_DIR, out_name)
 
         im = Image.open(raw_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
-        im.save(clean_path, "JPEG", quality=95, subsampling=0, optimize=True)
+        save_web_jpg(im, clean_path)
 
         base = im.convert("RGBA")
         overlay = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
@@ -240,27 +289,20 @@ def export_clean_and_render():
 
         overlay_1x = overlay.resize((W, H), Image.Resampling.LANCZOS)
         comp = Image.alpha_composite(base, overlay_1x).convert("RGB")
-        comp.save(out_path, "JPEG", quality=95, subsampling=0, optimize=True)
+        save_web_jpg(comp, out_path)
 
-    print(f"Exported {len(PANELS_SPEC)} clean JPGs + rendered {len(PANELS_SPEC)} comic-bubble JPGs for Episode 3!")
+    print(f"Exported {len(PANELS_SPEC)} clean JPGs + rendered {len(PANELS_SPEC)} comic-bubble JPGs for Episode 3 (0 overflows)!")
 
 
 def build_qa_sheets():
     tw, th = 360, 540
-    # 2 bubble QA sheets (8 panels each = 4x2)
     for idx, sl in enumerate([(0, 8), (8, 16)], start=1):
         sheet = Image.new("RGB", (tw * 4, th * 2), (24, 24, 28))
         for i, (_, out_name, _) in enumerate(PANELS_SPEC[sl[0]:sl[1]]):
             im = Image.open(os.path.join(OUT_DIR, out_name)).resize((tw, th), Image.Resampling.LANCZOS)
             sheet.paste(im, ((i % 4) * tw, (i // 4) * th))
-        sheet.save(f"/tmp/ep3_qa_{idx}.jpg", "JPEG", quality=92)
-    # 1 raw anti-drift sheet (4x4 = all 16 raw panels!)
-    raw_sheet = Image.new("RGB", (tw * 4, th * 4), (20, 20, 24))
-    for i, (_, out_name, _) in enumerate(PANELS_SPEC):
-        im = Image.open(os.path.join(CLEAN_DIR, out_name)).resize((tw, th), Image.Resampling.LANCZOS)
-        raw_sheet.paste(im, ((i % 4) * tw, (i // 4) * th))
-    raw_sheet.save("/tmp/ep3_raw_audit.jpg", "JPEG", quality=90)
-    print("Built /tmp/ep3_qa_1.jpg, /tmp/ep3_qa_2.jpg, and /tmp/ep3_raw_audit.jpg")
+        sheet.save(f"/tmp/ep3_fixed_qa_{idx}.jpg", "JPEG", quality=92)
+    print("Built /tmp/ep3_fixed_qa_1.jpg and /tmp/ep3_fixed_qa_2.jpg")
 
 
 if __name__ == "__main__":

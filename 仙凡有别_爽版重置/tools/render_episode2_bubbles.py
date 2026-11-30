@@ -2,7 +2,7 @@
 """
 《爽！——仙凡有别，这一次我来制作真结局！》第二话（云端仙府 · 凤冠大婚与重塑仙规）
 漫画对话框与台词自动排版合成工具（20 页完整成片版 + 20 页无字纯净原画版）
-严格复刻前作原视频《痛！——仙凡有别，你会如何选择！.mp4》及第一话的统一视觉规范。
+采用精确椭圆包含求解器（零文字溢出）+ 标准 Web 基线 JPG 导出。
 """
 
 import os
@@ -17,10 +17,9 @@ os.makedirs(CLEAN_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 FONT_MED = "/tmp/noto_sparse/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf"
-FONT_BOLD = "/tmp/noto_sparse/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf"
 
 W, H = 1080, 1620
-SCALE = 2  # 2x supersampling for razor-sharp bubbles & borders
+SCALE = 2
 
 
 def load_font(path, size):
@@ -48,13 +47,57 @@ def draw_centered_lines(draw, lines, font, cx, top_y, line_gap, fill=(24, 24, 24
         y += lh + line_gap
 
 
+def fit_ellipse_bubble(draw, lines, font_size, pad_x, pad_y, max_w_px=W - 44):
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(10, fs * 0.38) * SCALE)
+        max_tw, th, widths, heights = measure_lines(draw, lines, font, gap)
+
+        rx = max_tw / 2 + pad_x * SCALE
+        ry = th / 2 + pad_y * SCALE
+        safe_x = 20 * SCALE
+        safe_y = 14 * SCALE
+
+        y_cursor = -th / 2
+        worst_e = 0.0
+        for lw, lh in zip(widths, heights):
+            x_half = lw / 2 + safe_x
+            y_outer = max(abs(y_cursor - safe_y), abs(y_cursor + lh + safe_y))
+            e = (x_half / rx) ** 2 + (y_outer / ry) ** 2
+            if e > worst_e:
+                worst_e = e
+            y_cursor += lh + gap
+
+        if worst_e > 0.86:
+            scale_up = math.sqrt(worst_e / 0.82)
+            rx *= scale_up
+            ry *= scale_up
+
+        if 2 * rx <= max_w_px * SCALE:
+            y_cursor = -th / 2
+            for lw, lh in zip(widths, heights):
+                x_half = lw / 2 + safe_x
+                y_outer = max(abs(y_cursor - safe_y), abs(y_cursor + lh + safe_y))
+                assert (x_half / rx) ** 2 + (y_outer / ry) ** 2 <= 0.88, f"Overflow on {lines}"
+                y_cursor += lh + gap
+            return font, gap, th, rx, ry, fs
+        fs -= 1
+    raise RuntimeError(f"Could not fit bubble text cleanly: {lines}")
+
+
 def draw_narration_box(overlay, lines, x, y, font_size=33, pad_x=26, pad_y=20, anchor="tl"):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(13 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    bw = tw + pad_x * 2 * SCALE
-    bh = th + pad_y * 2 * SCALE
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(11, fs * 0.40) * SCALE)
+        tw, th, _, _ = measure_lines(draw, lines, font, gap)
+        bw = tw + pad_x * 2 * SCALE
+        bh = th + pad_y * 2 * SCALE
+        if bw <= (W - 48) * SCALE:
+            break
+        fs -= 1
 
     if anchor == "tl":
         x0, y0 = x * SCALE, y * SCALE
@@ -85,11 +128,16 @@ def draw_narration_box(overlay, lines, x, y, font_size=33, pad_x=26, pad_y=20, a
 
 def draw_pov_dialogue_box(overlay, lines, cx, cy, font_size=33, pad_x=32, pad_y=22):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(13 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    bw = tw + pad_x * 2 * SCALE
-    bh = th + pad_y * 2 * SCALE
+    fs = font_size
+    while fs >= 22:
+        font = load_font(FONT_MED, fs)
+        gap = int(max(11, fs * 0.40) * SCALE)
+        tw, th, _, _ = measure_lines(draw, lines, font, gap)
+        bw = tw + pad_x * 2 * SCALE
+        bh = th + pad_y * 2 * SCALE
+        if bw <= (W - 56) * SCALE:
+            break
+        fs -= 1
 
     margin = 28 * SCALE
     x0 = max(margin, min(cx * SCALE - bw / 2, W * SCALE - margin - bw))
@@ -108,11 +156,7 @@ def draw_pov_dialogue_box(overlay, lines, cx, cy, font_size=33, pad_x=32, pad_y=
 
 def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, pad_x=64, pad_y=38):
     draw = ImageDraw.Draw(overlay)
-    font = load_font(FONT_MED, font_size)
-    gap = int(12 * SCALE)
-    tw, th, _, _ = measure_lines(draw, lines, font, gap)
-    rx = tw / 2 + pad_x * SCALE
-    ry = th / 2 + pad_y * SCALE
+    font, gap, th, rx, ry, _ = fit_ellipse_bubble(draw, lines, font_size, pad_x, pad_y)
 
     margin = 20 * SCALE
     scx = max(margin + rx, min(cx * SCALE, W * SCALE - margin - rx))
@@ -126,7 +170,7 @@ def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, p
     if tail_target is not None:
         tx, ty = tail_target[0] * SCALE, tail_target[1] * SCALE
         ang = math.atan2(ty - scy, tx - scx)
-        spread = 0.22
+        spread = 0.20
         b1x = scx + rx * 0.72 * math.cos(ang - spread)
         b1y = scy + ry * 0.72 * math.sin(ang - spread)
         b2x = scx + rx * 0.72 * math.cos(ang + spread)
@@ -147,10 +191,14 @@ def draw_speech_bubble(overlay, lines, cx, cy, tail_target=None, font_size=31, p
     draw_centered_lines(draw, lines, font, scx, scy - th / 2, gap)
 
 
+def save_web_jpg(img_rgb, path):
+    img_rgb.save(path, "JPEG", quality=92, subsampling=2, optimize=True)
+
+
 PANELS_SPEC = [
     ("E2_01_choosing_home_in_clouds.png", "01_choosing_home_in_clouds.jpg", [
         ("pov", ["小禾，以后咱们就在天上安个家吧。", "你想要一座什么样的房子？"], 540, 125, {"font_size": 32}),
-        ("bubble", ["只要有阿凡哥在身边，", "哪怕还是村里那间小茅草屋，", "我也觉得很好呀。"], 540, 1445, (520, 1200), {"font_size": 31, "pad_x": 64, "pad_y": 38}),
+        ("bubble", ["只要有阿凡哥在身边，", "哪怕还是村里那间小茅草屋，", "我也觉得很好呀。"], 540, 1435, (520, 1185), {"font_size": 30, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E2_02_conjuring_cloud_palace.png", "02_conjuring_cloud_palace.jpg", [
         ("narr", ["你笑着摇头，宽袖迎着漫天霞光轻轻一拂——", "翻涌的云海间，清光勾勒出飞檐玉桥、苍松流瀑。"], 540, 26, {"anchor": "tc", "font_size": 31}),
@@ -158,46 +206,46 @@ PANELS_SPEC = [
     ]),
     ("E2_03_cloud_palace_panoramic.png", "03_cloud_palace_panoramic.jpg", [
         ("narr", ["不过一念之间，一座清雅绝尘、", "比旧仙门气派十倍的九天大仙府，", "便稳稳落在了云端之上。"], 28, 28, {"anchor": "tl", "font_size": 32}),
-        ("narr", ["仙鹤绕松，玉瀑垂云。", "这一次，再不会有荒草没膝、屋朽墙倾。"], 540, 1580, {"anchor": "bc", "font_size": 33}),
+        ("narr", ["仙鹤绕松，玉瀑垂云。", "往后岁岁年年，再不会有屋朽墙倾、风吹雨淋。"], 540, 1580, {"anchor": "bc", "font_size": 32}),
     ]),
     ("E2_04_palace_veranda_flatbread.png", "04_palace_veranda_flatbread.jpg", [
-        ("bubble", ["阿凡哥，快尝尝！", "用仙府泉水烙的大圆饼，", "好像比从前还香呢！"], 275, 195, (445, 395), {"font_size": 28, "pad_x": 52, "pad_y": 32}),
+        ("bubble", ["阿凡哥，快尝尝！", "用仙府泉水烙的大圆饼，", "好像比从前还香呢！"], 285, 195, (445, 395), {"font_size": 26, "pad_x": 50, "pad_y": 32}),
         ("pov", ["嗯，天上地下的山珍海味，", "都比不上你烙的这一口。"], 540, 1485, {"font_size": 33}),
     ]),
     ("E2_05_starlit_wedding_prep.png", "05_starlit_wedding_prep.jpg", [
         ("narr", ["夜幕降临，你独自立在玉桥高处，并指轻点星河。"], 540, 28, {"anchor": "tc", "font_size": 33}),
-        ("narr", ["红绸绕玉栏，万灯入星海。", "旧日里欠她的那场风光大婚，今晚一分不差地补回来。"], 540, 1578, {"anchor": "bc", "font_size": 31}),
+        ("narr", ["红绸绕玉栏，万灯入星海。", "这些年欠她的那场风光大婚，今晚一分不差地补回来。"], 540, 1578, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_06_sect_elders_offering_gifts.png", "06_sect_elders_offering_gifts.jpg", [
         ("narr", ["大婚之夜，仙府玉桥之外早早排起了绵延数里的贺喜长队——", "昔日高高在上的白发仙人与各宗老祖，此刻皆捧着重礼躬身门外。"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
-        ("bubble", ["恭贺前辈与仙子百年好合！", "薄礼已置桥外，晚辈等不敢惊扰洞房，", "这便告退！"], 540, 1435, (540, 1175), {"font_size": 30, "pad_x": 66, "pad_y": 36}),
+        ("bubble", ["恭贺前辈与仙子百年好合！", "薄礼已置桥外，晚辈等不敢惊扰洞房，", "这便告退！"], 540, 1425, (540, 1165), {"font_size": 28, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E2_07_entering_bridal_chamber.png", "07_entering_bridal_chamber.jpg", [
         ("narr", ["你连桥门都懒得去开，", "只转身推开那扇红烛摇曳、星河满窗的新房木门。"], 540, 26, {"anchor": "tc", "font_size": 31}),
-        ("narr", ["绛红绣金纱幔之间，她安安静静坐在那里——", "这一次，不再是元婴心魔里的虚妄幻梦。"], 540, 1580, {"anchor": "bc", "font_size": 32}),
+        ("narr", ["绛红绣金纱幔之间，她安安静静坐在那里——", "不是虚无缥缈的幻梦，而是触手可及的真切人间。"], 540, 1580, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_08_lifting_real_red_veil.png", "08_lifting_real_red_veil.jpg", [
         ("bubble", ["阿凡哥……"], 195, 138, (370, 390), {"font_size": 34, "pad_x": 54, "pad_y": 28}),
         ("pov", ["小禾，往后千秋万岁，", "再没什么能把我们分开了。"], 540, 1490, {"font_size": 34}),
     ]),
     ("E2_09_drinking_nuptial_wine.png", "09_drinking_nuptial_wine.jpg", [
-        ("bubble", ["阿凡哥……", "我不是在做梦吧？"], 540, 130, (540, 330), {"font_size": 31, "pad_x": 56, "pad_y": 28}),
+        ("bubble", ["阿凡哥……", "我不是在做梦吧？"], 540, 130, (540, 330), {"font_size": 30, "pad_x": 56, "pad_y": 28}),
         ("pov", ["不是梦。", "从今往后，每一天都是真的。"], 340, 1485, {"font_size": 33}),
     ]),
     ("E2_10_looking_down_at_mortal_storm.png", "10_looking_down_at_mortal_storm.jpg", [
         ("narr", ["新婚翌日清晨，云海裂开一道缝隙。", "下方人间大地正逢大旱灾劫，黑烟四起。"], 540, 26, {"anchor": "tc", "font_size": 31}),
-        ("bubble", ["阿凡哥……下头那片村子，", "好像遭了大灾……他们好可怜呀。"], 645, 1460, (410, 1140), {"font_size": 30, "pad_x": 66, "pad_y": 34}),
+        ("bubble", ["阿凡哥……下头那片村子，", "好像遭了大灾……他们好可怜呀。"], 645, 1455, (410, 1140), {"font_size": 28, "pad_x": 62, "pad_y": 34}),
     ]),
     ("E2_11_upper_realm_officials.png", "11_upper_realm_officials.jpg", [
         ("narr", ["话音未落，九重天云端金光骤降。", "三名上界司命仙官捧着法旨凌空而至，居高临下冷声喝止。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("bubble", ["大胆狂徒！私点无灵根凡女成仙已是大逆不道，", "竟还妄动插手人间灾劫之念？！", "凡人生死如草芥，皆乃天条定数，岂容擅改！"], 540, 1425, (540, 1110), {"font_size": 28, "pad_x": 66, "pad_y": 38}),
+        ("bubble", ["大胆狂徒！私点无灵根凡女成仙已是大逆不道，", "竟还妄动插手人间灾劫之念？！", "凡人生死如草芥，皆乃天条定数，岂容擅改！"], 540, 1415, (540, 1105), {"font_size": 26, "pad_x": 60, "pad_y": 36}),
     ]),
     ("E2_12_reviving_mortal_world.png", "12_reviving_mortal_world.jpg", [
         ("narr", ["你连看都没看那卷金旨一眼，只对着下方人间温润拂袖——", "翠金太初生机如春雨倾泻，枯木抽芽，无辜凡人重续生机！"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
-        ("pov", ["连生死人肉白骨都做不到，还修什么仙？", "天条不救，我来救。"], 385, 1485, {"font_size": 31}),
+        ("pov", ["天条不救，我来救。", "不过抬手之间，何必看你们脸色？"], 385, 1485, {"font_size": 32}),
     ]),
     ("E2_13_ascending_heavenly_palace.png", "13_ascending_heavenly_palace.jpg", [
-        ("bubble", ["阿凡哥，咱们这回", "又要去天宫逛一逛啦？"], 805, 920, (615, 765), {"font_size": 28, "pad_x": 54, "pad_y": 32}),
+        ("bubble", ["阿凡哥，咱们这回", "又要去天宫逛一逛啦？"], 805, 920, (615, 765), {"font_size": 27, "pad_x": 52, "pad_y": 32}),
         ("pov", ["嗯，既然上面总拿老天条说事，", "咱们干脆上去把规矩重新写一遍。"], 385, 1485, {"font_size": 31}),
     ]),
     ("E2_14_walking_past_frozen_guards.png", "14_walking_past_frozen_guards.jpg", [
@@ -206,7 +254,7 @@ PANELS_SPEC = [
     ]),
     ("E2_15_ancient_heavenly_stele.png", "15_ancient_heavenly_stele.jpg", [
         ("narr", ["司命殿正中，矗立着锁满冰冷金链的万载玄玉天碑，", "其上镇压着世间一切“灵根定命、仙凡殊途”的旧铁律。"], 540, 24, {"anchor": "tc", "font_size": 29}),
-        ("bubble", ["住手！此乃维系三界万载秩序的太古天碑，", "若是毁了它，天道必崩啊！！"], 540, 1460, (540, 1295), {"font_size": 30, "pad_x": 64, "pad_y": 34}),
+        ("bubble", ["住手！此乃维系三界万载秩序的太古天碑，", "若是毁了它，天道必崩啊！！"], 540, 1455, (540, 1280), {"font_size": 28, "pad_x": 60, "pad_y": 34}),
     ]),
     ("E2_16_wiping_heavenly_stele.png", "16_wiping_heavenly_stele.jpg", [
         ("narr", ["你笑着隔空轻轻一拂——", "束缚众生的金链化作漫天光蝶，万年腐朽天条消融成明镜玉碑！"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
@@ -218,14 +266,14 @@ PANELS_SPEC = [
     ]),
     ("E2_18_leaving_humbled_heaven.png", "18_leaving_humbled_heaven.jpg", [
         ("narr", ["满殿上界众仙彻底折服，齐齐伏地敬拜。", "你却连多留片刻的兴致都没有，只牵着小禾悠然转身。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("bubble", ["嘻嘻……阿凡哥，他们都在盯着咱们看呢。", "咱们回家吧？"], 375, 1465, (455, 1185), {"font_size": 27, "pad_x": 72, "pad_y": 34}),
+        ("bubble", ["嘻嘻……阿凡哥，他们都在盯着咱们看呢。", "咱们回家吧？"], 375, 1465, (455, 1185), {"font_size": 26, "pad_x": 66, "pad_y": 32}),
     ]),
     ("E2_19_returning_to_cloud_palace_sunset.png", "19_returning_to_cloud_palace_sunset.jpg", [
         ("narr", ["办完惊动三界的大事，于你而言，不过像出门散了一趟步。"], 540, 26, {"anchor": "tc", "font_size": 31}),
         ("narr", ["归来时夕阳正好，云端仙府的桃花与暖灯，", "正静静等着主人回家。"], 380, 1578, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_20_finale_tea_in_cloud_palace.png", "20_finale_tea_in_cloud_palace.jpg", [
-        ("bubble", ["阿凡哥，茶沏好啦。", "明天去看东海日出，还是在院里看桃花呀？"], 540, 92, None, {"font_size": 28, "pad_x": 68, "pad_y": 24}),
+        ("bubble", ["阿凡哥，茶沏好啦。", "明天去看东海日出，还是在院里看桃花呀？"], 540, 96, None, {"font_size": 27, "pad_x": 62, "pad_y": 24}),
         ("pov", ["时间多的是。咱们慢慢看，看一辈子。"], 540, 1500, {"font_size": 34, "pad_y": 20}),
     ]),
 ]
@@ -238,7 +286,7 @@ def export_clean_and_render():
         out_path = os.path.join(OUT_DIR, out_name)
 
         im = Image.open(raw_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
-        im.save(clean_path, "JPEG", quality=95, subsampling=0, optimize=True)
+        save_web_jpg(im, clean_path)
 
         base = im.convert("RGBA")
         overlay = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
@@ -256,9 +304,9 @@ def export_clean_and_render():
 
         overlay_1x = overlay.resize((W, H), Image.Resampling.LANCZOS)
         comp = Image.alpha_composite(base, overlay_1x).convert("RGB")
-        comp.save(out_path, "JPEG", quality=95, subsampling=0, optimize=True)
+        save_web_jpg(comp, out_path)
 
-    print(f"Exported {len(PANELS_SPEC)} clean JPGs + rendered {len(PANELS_SPEC)} comic-bubble JPGs for Episode 2!")
+    print(f"Exported {len(PANELS_SPEC)} clean JPGs + rendered {len(PANELS_SPEC)} comic-bubble JPGs for Episode 2 (0 overflows)!")
 
 
 def build_qa_sheets():
@@ -268,8 +316,8 @@ def build_qa_sheets():
         for i, (_, out_name, _) in enumerate(PANELS_SPEC[sl[0]:sl[1]]):
             im = Image.open(os.path.join(OUT_DIR, out_name)).resize((tw, th), Image.Resampling.LANCZOS)
             sheet.paste(im, ((i % 5) * tw, (i // 5) * th))
-        sheet.save(f"/tmp/ep2_qa_{idx}.jpg", "JPEG", quality=92)
-    print("Built QA sheets /tmp/ep2_qa_1.jpg and /tmp/ep2_qa_2.jpg")
+        sheet.save(f"/tmp/ep2_fixed_qa_{idx}.jpg", "JPEG", quality=92)
+    print("Built /tmp/ep2_fixed_qa_1.jpg and /tmp/ep2_fixed_qa_2.jpg")
 
 
 if __name__ == "__main__":
