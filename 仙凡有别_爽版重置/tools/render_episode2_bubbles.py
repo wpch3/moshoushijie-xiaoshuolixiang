@@ -249,8 +249,8 @@ PANELS_SPEC = [
         ("pov", ["嗯，既然上面总拿老天条说事，", "咱们干脆上去把规矩重新写一遍。"], 385, 1485, {"font_size": 31}),
     ]),
     ("E2_14_walking_past_frozen_guards.png", "14_walking_past_frozen_guards.jpg", [
-        ("narr", ["天宫白玉长廊上，金甲天兵列阵如林、神戟齐指。", "你牵着小禾闲庭信步走过——"], 540, 24, {"anchor": "tc", "font_size": 31}),
-        ("narr", ["脚下清光微漾，所有锋芒轻飘飘定在半空，", "竟无一人能近身三步。"], 365, 1580, {"anchor": "bc", "font_size": 31}),
+        ("narr", ["天宫白玉长廊上，金甲天兵列阵如林、神戟齐指。", "你陪着小禾闲庭信步走过——"], 540, 24, {"anchor": "tc", "font_size": 31}),
+        ("narr", ["脚下清光微漾，所有锋芒轻飘飘定在半空，", "竟无一人能近身三步。"], 540, 1580, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_15_ancient_heavenly_stele.png", "15_ancient_heavenly_stele.jpg", [
         ("narr", ["司命殿正中，矗立着锁满冰冷金链的万载玄玉天碑，", "其上镇压着世间一切“灵根定命、仙凡殊途”的旧铁律。"], 540, 24, {"anchor": "tc", "font_size": 29}),
@@ -270,7 +270,7 @@ PANELS_SPEC = [
     ]),
     ("E2_19_returning_to_cloud_palace_sunset.png", "19_returning_to_cloud_palace_sunset.jpg", [
         ("narr", ["办完惊动三界的大事，于你而言，不过像出门散了一趟步。"], 540, 26, {"anchor": "tc", "font_size": 31}),
-        ("narr", ["归来时夕阳正好，云端仙府的桃花与暖灯，", "正静静等着主人回家。"], 380, 1578, {"anchor": "bc", "font_size": 31}),
+        ("narr", ["归来时夕阳正好，云端仙府的桃花与暖灯，", "正静静等着主人回家。"], 540, 1578, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_20_finale_tea_in_cloud_palace.png", "20_finale_tea_in_cloud_palace.jpg", [
         ("bubble", ["阿凡哥，茶沏好啦。", "明天去看东海日出，还是在院里看桃花呀？"], 540, 96, None, {"font_size": 27, "pad_x": 62, "pad_y": 24}),
