@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 《爽！——仙凡有别，这一次我来制作真结局！》第二话（云端仙府 · 凤冠大婚与重塑仙规）
-漫画对话框与台词自动排版合成工具（24 页完整成片版 + 24 页无字纯净原画版）
+漫画对话框与台词自动排版合成工具（27 页电影级零断层完全版 + 27 页无字纯净原画版）
 采用精确椭圆包含求解器（零文字溢出）+ 标准 Web 基线 JPG 导出。
 """
 
@@ -212,16 +212,24 @@ PANELS_SPEC = [
         ("bubble", ["阿凡哥，快尝尝！", "用仙府泉水烙的大圆饼，", "好像比从前还香呢！"], 260, 140, (440, 385), {"font_size": 25, "pad_x": 46, "pad_y": 28}),
         ("pov", ["嗯，天上地下的山珍海味，", "都比不上你烙的这一口。"], 540, 1485, {"font_size": 33}),
     ]),
+    ("E2_04b_dusk_veranda_wedding_thought.png", "04b_dusk_veranda_wedding_thought.jpg", [
+        ("narr", ["暮色染透花廊，看着她端起碗碟温柔回眸的模样，", "你心中忽然泛起一股安稳而笃定的暖意。"], 540, 22, {"anchor": "tc", "font_size": 29, "pad_y": 16}),
+        ("pov", ["新家既已安好，十几年相伴总不能让她无名无分——", "当年村口没能许她的那场风光大婚，该由我亲手补齐。"], 540, 1500, {"font_size": 28, "pad_x": 26, "pad_y": 16}),
+    ]),
     ("E2_05_starlit_wedding_prep.png", "05_starlit_wedding_prep.jpg", [
-        ("narr", ["夜幕降临，你独自立在玉桥高处，并指轻点星河。"], 540, 28, {"anchor": "tc", "font_size": 33}),
-        ("narr", ["红绸绕玉栏，万灯入星海。", "这些年欠她的那场风光大婚，今晚一分不差地补回来。"], 540, 1578, {"anchor": "bc", "font_size": 31}),
+        ("narr", ["夜幕降临，你趁她歇息时独自立上玉桥高处，并指轻点星河。"], 540, 26, {"anchor": "tc", "font_size": 30}),
+        ("narr", ["红绸绕玉栏，万灯入星海。", "今夜这漫天星灯桃花，皆是为向她求亲所备。"], 540, 1578, {"anchor": "bc", "font_size": 31}),
     ]),
     ("E2_05b_proposal_phoenix_hairpin.png", "05b_proposal_phoenix_hairpin.jpg", [
         ("pov", ["村口那年没来得及正式问你——", "小禾，你愿意明媒正娶，嫁给我吗？"], 540, 118, {"font_size": 30, "pad_y": 16}),
         ("bubble", ["……我愿意！", "阿凡哥，我等这一天等了好久好久。"], 345, 1465, (425, 1280), {"font_size": 26, "pad_x": 48, "pad_y": 26}),
     ]),
+    ("E2_05c_crimson_clouds_shock_sects.png", "05c_crimson_clouds_shock_sects.jpg", [
+        ("narr", ["她含笑应允的刹那，大道感应你心意欢喜——", "九天苍穹自发垂落万里绯红瑞霞，仙鹤衔花清唳，传遍九州云海！"], 540, 22, {"anchor": "tc", "font_size": 28, "pad_x": 20, "pad_y": 15}),
+        ("bubble", ["天降赤霞、仙鹤衔花……那位前辈竟要定下大婚吉时了！", "快！速搬宗门重宝，随老夫连夜赴仙府桥外恭贺！"], 540, 1465, (535, 1300), {"font_size": 25, "pad_x": 54, "pad_y": 26}),
+    ]),
     ("E2_06_sect_elders_offering_gifts.png", "06_sect_elders_offering_gifts.jpg", [
-        ("narr", ["大婚当夜，云雾氤氲的仙府玉桥外早早排起了绵延数里的贺喜长队——", "昔日高高在上的白发仙人与各宗老祖，此刻皆捧着重礼躬身门外。"], 540, 24, {"anchor": "tc", "font_size": 28, "pad_x": 22, "pad_y": 16}),
+        ("narr", ["转眼便是大婚吉夜，云雾氤氲的仙府玉桥外早早排起了贺喜长队——", "昔日高高在上的白发仙人与各宗老祖，此刻皆捧着重礼躬身门外。"], 540, 24, {"anchor": "tc", "font_size": 28, "pad_x": 22, "pad_y": 16}),
         ("bubble", ["恭贺前辈与仙子百年好合！", "薄礼已置桥外，晚辈等不敢惊扰大婚，", "这便告退！"], 540, 1425, (540, 1165), {"font_size": 28, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E2_06b_red_silk_crane_procession.png", "06b_red_silk_crane_procession.jpg", [
@@ -254,12 +262,16 @@ PANELS_SPEC = [
         ("narr", ["你眉峰微敛，正欲抬袖相助——九重天云端却骤然降下一道刺目金旨。"], 540, 1582, {"anchor": "bc", "font_size": 27, "pad_y": 14}),
     ]),
     ("E2_11_upper_realm_officials.png", "11_upper_realm_officials.jpg", [
-        ("narr", ["金光未落，三名上界司命仙官捧着法旨凌空而至，居高临下冷声喝止。"], 540, 24, {"anchor": "tc", "font_size": 28, "pad_y": 16}),
+        ("narr", ["原是旧仙门遭裂加之昨夜九天赤霞惊动司命殿——", "三名上界仙官携问罪法旨连夜赶至，见你欲救人间，当即冷声喝止。"], 540, 22, {"anchor": "tc", "font_size": 27, "pad_x": 20, "pad_y": 15}),
         ("bubble", ["大胆狂徒！私点无灵根凡女成仙已是大逆不道，", "竟还敢妄图插手人间灾劫？！", "凡人生死如草芥，皆乃天条定数，岂容擅改！"], 540, 1415, (540, 1105), {"font_size": 26, "pad_x": 60, "pad_y": 36}),
     ]),
     ("E2_12_reviving_mortal_world.png", "12_reviving_mortal_world.jpg", [
         ("narr", ["你连看都没看那卷金旨一眼，只对着下方人间温润拂袖——", "翠金太初生机如春雨倾泻，枯木抽芽，无辜凡人重续生机！"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
         ("pov", ["天条不救，我来救。", "不过抬手之间，何必看你们脸色？"], 385, 1485, {"font_size": 32}),
+    ]),
+    ("E2_12b_golden_edict_burns_officials_flee.png", "12b_golden_edict_burns_officials_flee.jpg", [
+        ("narr", ["太初清光余韵微荡，那卷冰冷金旨竟在半空寸寸燃作光灰。", "三名上界仙官骇然失色，仓皇驾云逃回九重天宫搬救兵！"], 540, 22, {"anchor": "tc", "font_size": 28, "pad_x": 20, "pad_y": 15}),
+        ("pov", ["跑得倒快。既然这帮仙官躲回了天宫——", "走吧，正好顺路上去把账算清。"], 540, 1495, {"font_size": 30, "pad_x": 28, "pad_y": 18}),
     ]),
     ("E2_13_ascending_heavenly_palace.png", "13_ascending_heavenly_palace.jpg", [
         ("bubble", ["阿凡哥，咱们这回", "是要上天宫逛一逛啦？"], 805, 920, (615, 765), {"font_size": 27, "pad_x": 52, "pad_y": 32}),
@@ -282,7 +294,7 @@ PANELS_SPEC = [
         ("narr", ["一个不再以灵根画地为牢、不再视凡人如蝼蚁的新神仙时代，", "自此开启。"], 540, 1580, {"anchor": "bc", "font_size": 30}),
     ]),
     ("E2_18_leaving_humbled_heaven.png", "18_leaving_humbled_heaven.jpg", [
-        ("narr", ["满殿上界众仙彻底折服，齐齐伏地敬拜。", "你却连多留片刻的兴致都没有，只牵着小禾悠然转身。"], 540, 24, {"anchor": "tc", "font_size": 30}),
+        ("narr", ["亲见旧碑抹平后天道未崩反降祥瑞，满殿众仙彻底心服口服、伏地敬拜。", "你却连多留片刻的兴致都没有，只牵着小禾悠然转身。"], 540, 22, {"anchor": "tc", "font_size": 27, "pad_x": 20, "pad_y": 15}),
         ("bubble", ["嘻嘻……阿凡哥，满殿神仙都跪着不说话，", "怪不自在的。咱们回家吧？"], 385, 1465, (435, 1295), {"font_size": 25, "pad_x": 58, "pad_y": 28}),
     ]),
     ("E2_19_returning_to_cloud_palace_sunset.png", "19_returning_to_cloud_palace_sunset.jpg", [
@@ -328,13 +340,15 @@ def export_clean_and_render():
 
 def build_qa_sheets():
     tw, th = 360, 540
-    for idx, sl in enumerate([(0, 12), (12, 24)], start=1):
-        sheet = Image.new("RGB", (tw * 4, th * 3), (24, 24, 28))
-        for i, (_, out_name, _) in enumerate(PANELS_SPEC[sl[0]:sl[1]]):
+    for idx, sl in enumerate([(0, 12), (12, 24), (24, 27)], start=1):
+        chunk = PANELS_SPEC[sl[0]:sl[1]]
+        rows = math.ceil(len(chunk) / 4)
+        sheet = Image.new("RGB", (tw * 4, th * rows), (24, 24, 28))
+        for i, (_, out_name, _) in enumerate(chunk):
             im = Image.open(os.path.join(OUT_DIR, out_name)).resize((tw, th), Image.Resampling.LANCZOS)
             sheet.paste(im, ((i % 4) * tw, (i // 4) * th))
         sheet.save(f"/tmp/ep2_fixed_qa_{idx}.jpg", "JPEG", quality=92)
-    print("Built /tmp/ep2_fixed_qa_1.jpg and /tmp/ep2_fixed_qa_2.jpg")
+    print("Built /tmp/ep2_fixed_qa_1..3.jpg")
 
 
 if __name__ == "__main__":
