@@ -83,25 +83,29 @@ EPISODES = [
     },
     {
         "key": "ep2",
-        "title": "第二话：云端仙府 · 凤冠大婚与重塑仙规",
+        "title": "第二话：云端仙府 · 凤冠大婚与重塑仙规（24页大婚豪华完全版）",
         "anchor": "ep2",
-        "desc": "全 20 页带对话框成片 / 20 页无字原画（一念起九天大仙府 + 补办真实凤冠红盖头大婚 + 拂袖救人间 + 抹平万载旧天碑）",
+        "desc": "全 24 页带对话框成片 / 24 页无字原画（一念起九天大仙府 + 亲手簪凤钗求亲 + 十里红绸百鹤迎亲 + 星河夫妻对拜 + 洞房掀盖头交杯星夜 + 拂袖救人间 + 抹平万载旧天碑）",
         "bubble_dir": "第二话/export_with_bubbles_1080x1620",
         "clean_dir": "第二话/export_ready_1080x1620",
         "script": "第二话/01_第二话完整分镜脚本.md",
         "html": "第二话/storyboard_preview_ep2.html",
-        "zip_bubble": "打包下载_ZIP/EP2_第二话_带对话框成片_20页.zip",
-        "zip_clean": "打包下载_ZIP/EP2_第二话_无字纯净原画_20页.zip",
+        "zip_bubble": "打包下载_ZIP/EP2_第二话_带对话框成片_24页.zip",
+        "zip_clean": "打包下载_ZIP/EP2_第二话_无字纯净原画_24页.zip",
         "labels": {
             "01_choosing_home_in_clouds.jpg": "E2_01｜星海云巅 · 问她想要怎样的家",
             "02_conjuring_cloud_palace.jpg": "E2_02｜拂袖造洞天 · 云海起琼楼",
             "03_cloud_palace_panoramic.jpg": "E2_03｜九天云端神仙大仙府（锚点04）",
             "04_palace_veranda_flatbread.jpg": "E2_04｜仙府水榭 · 不变的金黄大圆饼",
             "05_starlit_wedding_prep.jpg": "E2_05｜星夜悬灯 · 为她备下真正大婚",
+            "05b_proposal_phoenix_hairpin.jpg": "E2_05b｜云海求亲 · 亲手为她簪金凤钗",
             "06_sect_elders_offering_gifts.jpg": "E2_06｜玉桥之外 · 旧仙门万仙排班贺喜",
+            "06b_red_silk_crane_procession.jpg": "E2_06b｜十里红绸云桥 · 百鹤衔花迎亲",
+            "06c_bowing_under_starlit_heaven.jpg": "E2_06c｜天地为证 · 星河之下夫妻对拜",
             "07_entering_bridal_chamber.jpg": "E2_07｜红烛星窗 · 步入真正的新房",
             "08_lifting_real_red_veil.jpg": "E2_08｜轻掀红盖头 · 这一次不再是梦（锚点03）",
             "09_drinking_nuptial_wine.jpg": "E2_09｜合卺交杯 · 饮下真正的合欢酒",
+            "09b_wedding_night_starry_window.jpg": "E2_09b｜大婚之夜 · 褪去凤冠推窗共看星河",
             "10_looking_down_at_mortal_storm.jpg": "E2_10｜新婚清晨 · 俯瞰云下人间愁云",
             "11_upper_realm_officials.jpg": "E2_11｜上界司命仙官降临 · 宣读冰冷天条",
             "12_reviving_mortal_world.jpg": "E2_12｜拂袖平人劫 · 枯木逢春生机再续",
@@ -192,7 +196,7 @@ def build_zip(src_rel_dir, zip_rel_path):
 def main():
     lines = []
     lines.append("# 《爽！——仙凡有别，这一次我来制作真结局！》全系列完整图库与直接下载目录（正篇三话 + 特别番外篇）\n")
-    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话 / 第二话 / 第三话 / 特别番外篇（一家四口）** 完整分区，提供 **① 每话整包一键 ZIP 下载（共 8 个 ZIP，点一下直接下全套）** + **② 全 80 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
+    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话 / 第二话（24页大婚完全版） / 第三话 / 特别番外篇（一家四口）** 完整分区，提供 **① 每话整包一键 ZIP 下载（共 8 个 ZIP，点一下直接下全套）** + **② 全 84 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
     lines.append("> 所有导出图片均严格统一为 **`1080×1620` 标准 Web 基线 JPG（4:2:0）**，通过防画风偏移拼图审计与精确椭圆气泡零溢出校验。\n")
 
     lines.append("## 📦 一键整话打包下载总览（最省事，点击直接下载 `.zip`）\n")
@@ -215,7 +219,7 @@ def main():
 
     lines.append("### 🚀 快速导航")
     lines.append("- [👉 第一话分区：隐藏选项 D · 破旧仙门（28 页成片 / 26 页原画）](#ep1)")
-    lines.append("- [👉 第二话分区：云端仙府 · 凤冠大婚与重塑仙规（20 页成片 / 20 页原画）](#ep2)")
+    lines.append("- [👉 第二话分区：云端仙府 · 凤冠大婚与重塑仙规（24 页成片 / 24 页原画）](#ep2)")
     lines.append("- [👉 第三话分区：东海日出 · 重返故村与三部曲大结局（16 页成片 / 16 页原画）](#ep3)")
     lines.append("- [👉 特别番外篇分区：小暖小寒三界寻礼记 · 一家四口高甜售后（16 页成片 / 16 页原画）](#extra)")
     lines.append("- [👉 命令行一行全量拉取本地（可选）](#cli)\n")
@@ -266,7 +270,7 @@ def main():
         lines.append("---\n")
 
     lines.append("<a id=\"cli\"></a>\n")
-    lines.append("## 💻 进阶：一行命令把全系列 80 页成片全部拉到本地电脑\n")
+    lines.append("## 💻 进阶：一行命令把全系列 84 页成片全部拉到本地电脑\n")
     lines.append("```bash")
     lines.append(f"git clone -b {BRANCH} --single-branch https://github.com/{REPO}.git")
     lines.append("```\n")
