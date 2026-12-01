@@ -145,6 +145,36 @@ EPISODES = [
             "16_trilogy_grand_finale.jpg": "E3_16｜三部曲大结局定格 · 执手笑看山河星海",
         },
     },
+    {
+        "key": "extra",
+        "title": "特别番外篇：小暖小寒三界寻礼记（一家四口高甜售后）",
+        "anchor": "extra",
+        "desc": "全 16 页带对话框成片 / 16 页无字原画（第一人称男主视角 × 小禾 × 双胞胎女儿小暖/小寒：东海水晶龙宫 + 新天庭司命阁/司星台 + 重访后山星泉与荷叶包子回调 + 上元灯会秘密生辰礼与小暖唯一暖笑）",
+        "bubble_dir": "特别番外篇/export_with_bubbles_1080x1620",
+        "clean_dir": "特别番外篇/export_ready_1080x1620",
+        "script": "特别番外篇/01_特别番外篇完整分镜脚本.md",
+        "html": "特别番外篇/storyboard_preview_extra.html",
+        "zip_bubble": "打包下载_ZIP/EP4_特别番外篇_带对话框成片_16页.zip",
+        "zip_clean": "打包下载_ZIP/EP4_特别番外篇_无字纯净原画_16页.zip",
+        "labels": {
+            "01_morning_wakeup_twins.jpg": "EX_01｜云端清晨 · 一冷一热扑醒爹爹",
+            "02_secret_gift_list_courtyard.jpg": "EX_02｜仙府花廊 · 悄悄藏起的秘密清单",
+            "03_entering_dragon_palace.jpg": "EX_03｜分水入海 · 绚烂东海水晶龙宫",
+            "04_dragon_king_pearls.jpg": "EX_04｜龙王献宝 · 满盘明珠当弹珠",
+            "05_warm_jade_pearl.jpg": "EX_05｜暗线收集① · 掌心安神暖玉珠",
+            "06_new_heavenly_court.jpg": "EX_06｜旧貌换新颜 · 敞开的问心司命阁",
+            "07_white_immortal_beard_pull.jpg": "EX_07｜喜剧名场面 · 白发仙人被扯胡子",
+            "08_heavenly_seal_contract.jpg": "EX_08｜暗线收集② · 天庭朱印《永远不许分开契》",
+            "09_star_lantern_observatory.jpg": "EX_09｜司星观灯台 · 仙鹤衔灯通人间",
+            "10_revisiting_star_spring.jpg": "EX_10｜重走悟道雾道 · 云开见星泉",
+            "11_twins_at_star_spring.jpg": "EX_11｜星泉嬉水 · 一动一静",
+            "12_lotus_leaf_buns_callback.jpg": "EX_12｜山脚回调 · 青绿荷叶热包子",
+            "13_mortal_lantern_festival.jpg": "EX_13｜盛世上元灯会 · 小寒骑爹爹肩头",
+            "14_xiaohe_wonders_quiet_nuan.jpg": "EX_14｜河畔疑云 · 暖儿怎么一直不笑？",
+            "15_birthday_surprise_nuan_smile.jpg": "EX_15｜谜底揭晓 · 小暖唯一一次融化星河的暖笑",
+            "16_extra_finale_family_home.jpg": "EX_16｜番外终章 · 万家灯火之上乘云归家",
+        },
+    },
 ]
 
 
@@ -161,8 +191,8 @@ def build_zip(src_rel_dir, zip_rel_path):
 
 def main():
     lines = []
-    lines.append("# 《爽！——仙凡有别，这一次我来制作真结局！》全三话完整图库与直接下载目录\n")
-    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话 / 第二话 / 第三话** 完整分区，提供 **① 每话整包一键 ZIP 下载（点一下直接下全套）** + **② 全 64 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
+    lines.append("# 《爽！——仙凡有别，这一次我来制作真结局！》全系列完整图库与直接下载目录（正篇三话 + 特别番外篇）\n")
+    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话 / 第二话 / 第三话 / 特别番外篇（一家四口）** 完整分区，提供 **① 每话整包一键 ZIP 下载（共 8 个 ZIP，点一下直接下全套）** + **② 全 80 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
     lines.append("> 所有导出图片均严格统一为 **`1080×1620` 标准 Web 基线 JPG（4:2:0）**，通过防画风偏移拼图审计与精确椭圆气泡零溢出校验。\n")
 
     lines.append("## 📦 一键整话打包下载总览（最省事，点击直接下载 `.zip`）\n")
@@ -187,6 +217,7 @@ def main():
     lines.append("- [👉 第一话分区：隐藏选项 D · 破旧仙门（28 页成片 / 26 页原画）](#ep1)")
     lines.append("- [👉 第二话分区：云端仙府 · 凤冠大婚与重塑仙规（20 页成片 / 20 页原画）](#ep2)")
     lines.append("- [👉 第三话分区：东海日出 · 重返故村与三部曲大结局（16 页成片 / 16 页原画）](#ep3)")
+    lines.append("- [👉 特别番外篇分区：小暖小寒三界寻礼记 · 一家四口高甜售后（16 页成片 / 16 页原画）](#extra)")
     lines.append("- [👉 命令行一行全量拉取本地（可选）](#cli)\n")
     lines.append("---\n")
 
@@ -235,11 +266,11 @@ def main():
         lines.append("---\n")
 
     lines.append("<a id=\"cli\"></a>\n")
-    lines.append("## 💻 进阶：一行命令把三话 64 页成片全部拉到本地电脑\n")
+    lines.append("## 💻 进阶：一行命令把全系列 80 页成片全部拉到本地电脑\n")
     lines.append("```bash")
     lines.append(f"git clone -b {BRANCH} --single-branch https://github.com/{REPO}.git")
     lines.append("```\n")
-    lines.append("克隆后直接打开本地文件夹即可离线查看全部原图、ZIP 包及三个本地双模式交互预览页（`storyboard_preview.html`、`第二话/storyboard_preview_ep2.html`、`第三话/storyboard_preview_ep3.html`）。\n")
+    lines.append("克隆后直接打开本地文件夹即可离线查看全部原图、ZIP 包及四个本地双模式交互预览页（`storyboard_preview.html`、`第二话/storyboard_preview_ep2.html`、`第三话/storyboard_preview_ep3.html`、`特别番外篇/storyboard_preview_extra.html`）。\n")
 
     content = "\n".join(lines)
     for out_name in ("全三话完整图库与直接下载目录.md", "README.md"):

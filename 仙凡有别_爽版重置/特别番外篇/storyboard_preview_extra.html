@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>《爽！——仙凡有别，这一次我来制作真结局！》特别番外篇：小暖小寒三界寻礼记（16页双模式预览）</title>
+<style>
+  :root { --bg:#12151a; --card:#1b2028; --ink:#eef1f4; --muted:#9aa5b1; --accent:#e8c48b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:20; background:rgba(18,21,26,.94); backdrop-filter:blur(8px);
+           border-bottom:1px solid #2b323d; padding:14px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  h1 { margin:0; font-size:18px; color:var(--accent); }
+  .sub { font-size:13px; color:var(--muted); margin-top:4px; }
+  .tabs { display:flex; gap:8px; }
+  button { border:1px solid #3c4654; background:#232a35; color:var(--ink); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  button.active { background:var(--accent); color:#181611; border-color:var(--accent); font-weight:700; }
+  main { max-width:1440px; margin:0 auto; padding:22px 18px 60px; }
+  h2 { margin:28px 0 14px; font-size:16px; color:var(--accent); border-left:4px solid var(--accent); padding-left:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid #2b323d; border-radius:12px; overflow:hidden; cursor:pointer; transition:.15s transform; }
+  .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .card img { width:100%; display:block; aspect-ratio:2/3; object-fit:cover; background:#0d1014; }
+  .meta { padding:10px 12px 12px; }
+  .code { font-size:12px; color:var(--accent); font-weight:700; }
+  .title { font-size:14px; margin:3px 0 5px; font-weight:600; }
+  .note { font-size:12px; color:var(--muted); line-height:1.5; }
+  #lb { display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:50; align-items:center; justify-content:center; padding:20px; }
+  #lb img { max-height:92vh; max-width:92vw; border-radius:8px; box-shadow:0 12px 48px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>《爽！——仙凡有别，这一次我来制作真结局！》特别番外篇：小暖小寒三界寻礼记</h1>
+    <div class="sub">全 16 页 1080×1620 竖屏条漫｜第一人称男主视角 × 小禾 × 双胞胎女儿（小暖/小寒）</div>
+  </div>
+  <div class="tabs">
+    <button id="btnBubble" class="active" onclick="setMode('bubble')">💬 带漫画气泡成片 (16页)</button>
+    <button id="btnClean" onclick="setMode('clean')">🎨 无字纯净原画 (16页)</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="lb" onclick="this.style.display='none'"><img id="lbImg" src="" alt="" /></div>
+<script>
+const ACTS = [
+  {
+    name: "第一幕｜清晨启程 · 秘密清单（2 / 2 完成 ✅）",
+    items: [
+      ["EX_01", "云端清晨 · 一冷一热扑醒爹爹", "01_morning_wakeup_twins.jpg", "小寒飞扑笑闹、小暖端正扶被角，清晨的仙府充满烟火暖意。"],
+      ["EX_02", "仙府花廊 · 悄悄藏起的秘密清单", "02_secret_gift_list_courtyard.jpg", "小禾装好金黄大圆饼，小暖背手悄悄藏起画着珍珠/印章/花灯的纸条。"]
+    ]
+  },
+  {
+    name: "第二幕｜第一站 · 东海水晶龙宫（3 / 3 完成 ✅）",
+    items: [
+      ["EX_03", "分水入海 · 绚烂海底水晶宫", "03_entering_dragon_palace.jpg", "男主素白宽袖分水为穹，一家四口漫步珊瑚与发光水母之间。"],
+      ["EX_04", "龙王献宝 · 满盘明珠当弹珠", "04_dragon_king_pearls.jpg", "东海龙王捧明珠迎驾，小寒把千年夜明珠当弹珠滚得哈哈大笑。"],
+      ["EX_05", "暗线收集① · 掌心安神暖玉珠", "05_warm_jade_pearl.jpg", "冷静小暖挑出床头暖手小珠收进荷包，小寒比“嘘”保守秘密。"]
+    ]
+  },
+  {
+    name: "第三幕｜第二站 · 新天庭司命阁与司星观灯台（4 / 4 完成 ✅）",
+    items: [
+      ["EX_06", "旧貌换新颜 · 敞开的问心司命阁", "06_new_heavenly_court.jpg", "旧锁仙门已拆，问心灯照亮长桥，凡人老少与仙人并肩谈笑。"],
+      ["EX_07", "喜剧名场面 · 白发仙人被扯胡子", "07_white_immortal_beard_pull.jpg", "小寒拽着白发老祖长须笑闹，小暖默默蹲下按号码齐掉落的玉简。"],
+      ["EX_08", "暗线收集② · 天庭朱印《永远不许分开契》", "08_heavenly_seal_contract.jpg", "白发仙人温柔一笑，郑重为姐妹俩画的一家四口简笔画盖下朱印。"],
+      ["EX_09", "司星观灯台 · 仙鹤衔灯通人间", "09_star_lantern_observatory.jpg", "浑天仪下万鹤衔灯飞落凡尘，小暖轻轻牵着爹爹素白袖角。"]
+    ]
+  },
+  {
+    name: "第四幕｜第三站 · 重访故村后山星泉（3 / 3 完成 ✅）",
+    items: [
+      ["EX_10", "重走悟道雾道 · 云开见星泉", "10_revisiting_star_spring.jpg", "带着四五岁的女儿重访你当年四五岁悟道的古松旧亭与星泉。"],
+      ["EX_11", "星泉嬉水 · 一动一静", "11_twins_at_star_spring.jpg", "小寒捞起满池星光水花，小暖靠在小禾怀里安静捧起一滴星辉。"],
+      ["EX_12", "山脚回调 · 青绿荷叶热包子", "12_lotus_leaf_buns_callback.jpg", "神级呼应第一话！小禾与女儿在山脚路口为你递上热腾腾荷叶包子。"]
+    ]
+  },
+  {
+    name: "第五幕｜第四站 · 上元灯会与谜底大揭晓（4 / 4 完成 ✅）",
+    items: [
+      ["EX_13", "盛世上元灯会 · 敛光入凡尘", "13_mortal_lantern_festival.jpg", "小寒骑在爹爹肩头举糖葫芦，小禾牵着小暖回眸甜笑。"],
+      ["EX_14", "河畔疑云 · 暖儿怎么一直不笑？", "14_xiaohe_wonders_quiet_nuan.jpg", "小禾轻扶爹爹衣袖柔声发问，桥栏边俩姐妹正悄悄咬耳朵。"],
+      ["EX_15", "谜底揭晓 · 全篇唯一一次融化星河的暖笑", "15_birthday_surprise_nuan_smile.jpg", "三件生辰礼齐现，被娘亲抱紧的小暖终于绽放出像极了小禾的绝美暖笑！"],
+      ["EX_16", "番外终章 · 万家灯火之上乘云归家", "16_extra_finale_family_home.jpg", "小寒抱珠熟睡、小暖含笑依偎，一家四口乘云归返九天仙府。"]
+    ]
+  }
+];
+let mode = "bubble";
+const app = document.getElementById("app");
+const lb = document.getElementById("lb");
+const lbImg = document.getElementById("lbImg");
+function render() {
+  const dir = mode === "bubble" ? "export_with_bubbles_1080x1620" : "export_ready_1080x1620";
+  app.innerHTML = ACTS.map(act => `
+    <h2>${act.name}</h2>
+    <div class="grid">
+      ${act.items.map(([code, title, fn, note]) => `
+        <div class="card" onclick="openLb('${dir}/${fn}')">
+          <img loading="lazy" src="${dir}/${fn}" alt="${title}" />
+          <div class="meta">
+            <div class="code">${code}</div>
+            <div class="title">${title}</div>
+            <div class="note">${note}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+function openLb(src){ lbImg.src = src; lb.style.display = "flex"; }
+function setMode(m){
+  mode = m;
+  document.getElementById("btnBubble").classList.toggle("active", m === "bubble");
+  document.getElementById("btnClean").classList.toggle("active", m === "clean");
+  render();
+}
+render();
+</script>
+</body>
+</html>
