@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 《爽！——仙凡有别，这一次我来制作真结局！》第二话（云端仙府 · 凤冠大婚与重塑仙规）
-漫画对话框与台词自动排版合成工具（20 页完整成片版 + 20 页无字纯净原画版）
+漫画对话框与台词自动排版合成工具（24 页完整成片版 + 24 页无字纯净原画版）
 采用精确椭圆包含求解器（零文字溢出）+ 标准 Web 基线 JPG 导出。
 """
 
@@ -218,19 +218,19 @@ PANELS_SPEC = [
     ]),
     ("E2_05b_proposal_phoenix_hairpin.png", "05b_proposal_phoenix_hairpin.jpg", [
         ("pov", ["村口那年没来得及正式问你——", "小禾，你愿意明媒正娶，嫁给我吗？"], 540, 118, {"font_size": 30, "pad_y": 16}),
-        ("bubble", ["……我愿意！", "阿凡哥，我等这一天等了好久好久。"], 345, 1465, (455, 1175), {"font_size": 26, "pad_x": 48, "pad_y": 26}),
+        ("bubble", ["……我愿意！", "阿凡哥，我等这一天等了好久好久。"], 345, 1465, (425, 1280), {"font_size": 26, "pad_x": 48, "pad_y": 26}),
     ]),
     ("E2_06_sect_elders_offering_gifts.png", "06_sect_elders_offering_gifts.jpg", [
-        ("narr", ["大婚之夜，仙府玉桥之外早早排起了绵延数里的贺喜长队——", "昔日高高在上的白发仙人与各宗老祖，此刻皆捧着重礼躬身门外。"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
+        ("narr", ["大婚当夜，云雾氤氲的仙府玉桥外早早排起了绵延数里的贺喜长队——", "昔日高高在上的白发仙人与各宗老祖，此刻皆捧着重礼躬身门外。"], 540, 24, {"anchor": "tc", "font_size": 28, "pad_x": 22, "pad_y": 16}),
         ("bubble", ["恭贺前辈与仙子百年好合！", "薄礼已置桥外，晚辈等不敢惊扰大婚，", "这便告退！"], 540, 1425, (540, 1165), {"font_size": 28, "pad_x": 62, "pad_y": 36}),
     ]),
     ("E2_06b_red_silk_crane_procession.png", "06b_red_silk_crane_procession.jpg", [
-        ("narr", ["十里红绸铺玉桥，百鹤衔花引路——", "当年欠她的那场盛世风光大婚，今晚漫天星海共贺。"], 540, 22, {"anchor": "tc", "font_size": 29, "pad_y": 16}),
+        ("narr", ["十里红绸铺玉桥，百鹤衔花引路——", "万盏仙灯齐明，星海云霞皆作仪仗。"], 540, 22, {"anchor": "tc", "font_size": 29, "pad_y": 16}),
         ("pov", ["红妆十里，花雨满天——今晚，你是九天最美的新娘。"], 540, 1550, {"font_size": 28, "pad_y": 14}),
     ]),
     ("E2_06c_bowing_under_starlit_heaven.png", "06c_bowing_under_starlit_heaven.jpg", [
         ("narr", ["无需任何旧仙门长老主婚——只以九天星河为证，红绸牵巾，夫妻对拜！"], 540, 20, {"anchor": "tc", "font_size": 27, "pad_y": 14}),
-        ("pov", ["一拜天地，二拜星河——", "从此执手，再不相负。"], 315, 1495, {"font_size": 30, "pad_y": 16}),
+        ("pov", ["一拜星河为证，二拜夫妻同心——", "从此执手，再不相负。"], 345, 1495, {"font_size": 29, "pad_y": 16}),
     ]),
     ("E2_07_entering_bridal_chamber.png", "07_entering_bridal_chamber.jpg", [
         ("narr", ["礼成之后，你推开那扇红烛摇曳、星河满窗的新房木门。"], 540, 26, {"anchor": "tc", "font_size": 31}),
@@ -246,7 +246,7 @@ PANELS_SPEC = [
     ]),
     ("E2_09b_wedding_night_starry_window.png", "09b_wedding_night_starry_window.jpg", [
         ("narr", ["褪去沉重凤冠，推开星河满窗的雕花木扇。", "灯影摇曳间，大婚之夜的晚风都透着安稳甜意。"], 540, 22, {"anchor": "tc", "font_size": 29, "pad_y": 16}),
-        ("bubble", ["阿凡哥，今晚的星星真亮呀……", "往后每天醒来，咱们都能这样并肩看云吗？"], 540, 1480, (540, 1185), {"font_size": 26, "pad_x": 52, "pad_y": 26}),
+        ("bubble", ["阿凡哥，今晚的星星真亮呀……", "往后每天醒来，咱们都能这样并肩看云吗？"], 540, 1480, (540, 1300), {"font_size": 26, "pad_x": 52, "pad_y": 26}),
     ]),
     ("E2_10_looking_down_at_mortal_storm.png", "10_looking_down_at_mortal_storm.jpg", [
         ("narr", ["新婚翌日清晨，云海裂开一道缝隙。", "下方人间大地正逢大旱灾劫，黑烟四起。"], 540, 24, {"anchor": "tc", "font_size": 30}),
@@ -255,14 +255,14 @@ PANELS_SPEC = [
     ]),
     ("E2_11_upper_realm_officials.png", "11_upper_realm_officials.jpg", [
         ("narr", ["金光未落，三名上界司命仙官捧着法旨凌空而至，居高临下冷声喝止。"], 540, 24, {"anchor": "tc", "font_size": 28, "pad_y": 16}),
-        ("bubble", ["大胆狂徒！私点无灵根凡女成仙已是大逆不道，", "竟还妄动插手人间灾劫之念？！", "凡人生死如草芥，皆乃天条定数，岂容擅改！"], 540, 1415, (540, 1105), {"font_size": 26, "pad_x": 60, "pad_y": 36}),
+        ("bubble", ["大胆狂徒！私点无灵根凡女成仙已是大逆不道，", "竟还敢妄图插手人间灾劫？！", "凡人生死如草芥，皆乃天条定数，岂容擅改！"], 540, 1415, (540, 1105), {"font_size": 26, "pad_x": 60, "pad_y": 36}),
     ]),
     ("E2_12_reviving_mortal_world.png", "12_reviving_mortal_world.jpg", [
         ("narr", ["你连看都没看那卷金旨一眼，只对着下方人间温润拂袖——", "翠金太初生机如春雨倾泻，枯木抽芽，无辜凡人重续生机！"], 540, 24, {"anchor": "tc", "font_size": 29, "pad_x": 22, "pad_y": 16}),
         ("pov", ["天条不救，我来救。", "不过抬手之间，何必看你们脸色？"], 385, 1485, {"font_size": 32}),
     ]),
     ("E2_13_ascending_heavenly_palace.png", "13_ascending_heavenly_palace.jpg", [
-        ("bubble", ["阿凡哥，咱们这回", "又要去天宫逛一逛啦？"], 805, 920, (615, 765), {"font_size": 27, "pad_x": 52, "pad_y": 32}),
+        ("bubble", ["阿凡哥，咱们这回", "是要上天宫逛一逛啦？"], 805, 920, (615, 765), {"font_size": 27, "pad_x": 52, "pad_y": 32}),
         ("pov", ["嗯，既然上面总拿老天条说事，", "咱们干脆上去把规矩重新写一遍。"], 385, 1485, {"font_size": 31}),
     ]),
     ("E2_14_walking_past_frozen_guards.png", "14_walking_past_frozen_guards.jpg", [
@@ -283,7 +283,7 @@ PANELS_SPEC = [
     ]),
     ("E2_18_leaving_humbled_heaven.png", "18_leaving_humbled_heaven.jpg", [
         ("narr", ["满殿上界众仙彻底折服，齐齐伏地敬拜。", "你却连多留片刻的兴致都没有，只牵着小禾悠然转身。"], 540, 24, {"anchor": "tc", "font_size": 30}),
-        ("bubble", ["嘻嘻……阿凡哥，他们都在盯着咱们看呢。", "咱们回家吧？"], 375, 1465, (455, 1185), {"font_size": 26, "pad_x": 66, "pad_y": 32}),
+        ("bubble", ["嘻嘻……阿凡哥，满殿神仙都跪着不说话，", "怪不自在的。咱们回家吧？"], 385, 1465, (435, 1295), {"font_size": 25, "pad_x": 58, "pad_y": 28}),
     ]),
     ("E2_19_returning_to_cloud_palace_sunset.png", "19_returning_to_cloud_palace_sunset.jpg", [
         ("narr", ["办完惊动三界的大事，于你而言，不过像出门散了一趟步。"], 540, 26, {"anchor": "tc", "font_size": 31}),
