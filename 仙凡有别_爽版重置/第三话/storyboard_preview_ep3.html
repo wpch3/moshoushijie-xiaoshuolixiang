@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《爽！——仙凡有别，这一次我来制作真结局！》第三话 · 三部曲大结局工作台（16/16）</title>
+<title>《爽！——仙凡有别，这一次我来制作真结局！》第三话 · 24页电影级重塑完全版工作台</title>
 <style>
   :root { --bg:#121318; --card:#1b1d25; --line:#2c3040; --gold:#e7c88a; --text:#ece8df; --muted:#9ea3b4; }
   * { box-sizing:border-box; }
@@ -31,15 +31,14 @@
 </head>
 <body>
 <header>
-  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第三话：东海日出与重返故村（16 / 16 三部曲终版完成 ✅）</h1>
+  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第三话：东海踏浪 · 拔除三世祸根与重返故村（24 / 24 电影级重塑完全版 ✅）</h1>
   <div class="meta">
-    方向二（东海日出 · 昆仑折雪莲 · 月舟星河）+ 方向一（重返桃源故村 · 拂袖吹散前作 A/B/C 三世旧梦遗憾）自然融合！<br />
-    全 16 镜严格通过防画风偏移拼图审计（100% 锁定细腻黑线淡彩 + 温玉雪莲发饰连贯细节）与漫画气泡零脸部遮挡目检！
+    蜜月畅游扩写（东海龙王献果 · 海礁早膳 · 赤足踩浪 · 昆仑接雪 · 瑶池折莲照水）+ 全知全能男主于无声处拔除三处宿命源头（血煞魔窟化净莲 · 万宗断亲碑绽桃枝 · 故土龙脉生春）+ 故村 A/B/C 三线今世真糖兑现 + 月舟虎头鞋望归仙府！
   </div>
   <div class="bar">
-    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（16页）</button>
-    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（16页）</button>
-    <span class="pill">分辨率：1080×1620（三话全系列共 64 页成片）</span>
+    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（24页）</button>
+    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（24页）</button>
+    <span class="pill">分辨率：1080×1620（正篇三话 + 番外共 95 页成片）</span>
     <span class="pill">导出目录：export_with_bubbles_1080x1620/ &amp; export_ready_1080x1620/</span>
   </div>
 </header>
@@ -48,39 +47,47 @@
 <script>
 const acts = [
   {
-    name: "第一幕｜东海破晓 · 龙王迎驾与昆仑折莲（4 / 4 终版完成 ✅）",
+    name: "第一幕｜东海踏浪 · 昆仑映雪（9 / 9 蜜月畅游扩写 ✅）",
     items: [
-      ["E3_01", "晨曦出发 · 携妻踏云赴东海", "01_departing_for_east_sea.jpg", "「阿凡哥，快走呀！听说东海的日出可亮啦，去晚了太阳公公就要爬高啦！」"],
-      ["E3_02", "东海龙宫敬畏迎驾 · 龙王捧珠列队海面", "02_dragon_king_welcoming.jpg", "东海龙王捧珠伏海迎驾：「免了。我们只是顺路看个日出，别挡着太阳。」"],
-      ["E3_03", "金乌破晓 · 云礁并肩看东海日出", "03_east_sea_sunrise_together.jpg", "「阿凡哥你看，海面都在发光呢！比我梦里见过的还要好看百倍！」"],
-      ["E3_04", "昆仑瑶池 · 飞雪玉池随手折雪莲簪发", "04_kunlun_snow_lotus_hairpin.jpg", "「这昆仑雪莲清清凉凉的，配你正好。」「嘿嘿……那我可要戴一辈子，绝对不摘下来！」"]
+      ["01", "晨曦出发 · 携妻踏云赴东海", "01_departing_for_east_sea.jpg", "「阿凡哥，快走呀！听说东海的日出可亮啦！」"],
+      ["02", "东海迎驾 · 龙王分波捧献仙果明珠", "02_dragon_king_welcoming.jpg", "「茶果留下，你们退下罢。今天只陪她清清净净看场日出。」"],
+      ["03", "金乌破晓 · 云礁并肩看海天一色", "03_east_sea_sunrise_together.jpg", "「慢慢看。今天一整日的光景，都只归咱们俩。」"],
+      ["04", "海礁早膳 · 桂花茶果与轻拢鬓发", "04_sunrise_breakfast_hair_tuck.jpg", "「嘻嘻，这仙果甜丝丝的，比桂花糕还香呢！」「慢点吃，海风大，别沾着头发。」"],
+      ["05", "浅滩踩浪 · 赤足拎裙嬉水回眸", "05_wading_golden_waves_playful.jpg", "「阿凡哥接招！看你这身仙袍接不接得住东海的浪花！」"],
+      ["06", "雪落昆仑 · 暖风护身与掌心接雪", "06_kunlun_catching_snowflakes.jpg", "「咦？外头下这么大雪，站在你身旁居然一点都不冷！」"],
+      ["07", "昆仑瑶池 · 飞雪玉池折温玉雪莲簪发", "07_kunlun_snow_lotus_hairpin.jpg", "「这昆仑雪莲清清凉凉的，配你正好。」「嘿嘿……那我可要戴一辈子！」"],
+      ["08", "瑶池照影 · 温泉雾气里俯身照花", "08_jade_spring_reflection.jpg", "「阿凡哥你看水里的倒影，这雪莲是不是衬得我又好看两分呀？」"],
+      ["09", "踏云归途 · 俯瞰故土炊烟起归心", "09_thinking_of_home_village.jpg", "「阿凡哥……咱们许久没回老村子看看啦。顺路下去逛一逛，好不好？」"]
     ]
   },
   {
-    name: "第二幕｜人间桃源 · 重返焕然一新的故村（4 / 4 终版完成 ✅）",
+    name: "第二幕｜全知全能 · 于无声处拔除三世总祸根（4 / 4 源头清算 ✅）",
     items: [
-      ["E3_05", "归心似箭 · 俯瞰云下故土炊烟", "05_thinking_of_home_village.jpg", "「阿凡哥……咱们许久没回老村子看看啦。顺路下去逛一逛，好不好？」"],
-      ["E3_06", "重落村口 · 昔日贫村已成丰饶桃源", "06_village_reborn_paradise.jpg", "昔日泥路化青石桃林，茅屋变瓦房、稻浪翻金，新仙道早已如春雨润泽故土。"],
-      ["E3_07", "乡亲安乐 · 桃花树下的烟火欢声", "07_xiaohe_happy_watching_villagers.jpg", "「阿凡哥你看，大家现在都过得这么好……我心里真欢喜！」"],
-      ["E3_08", "走回村口分岔路 · 旧日命运原点", "08_returning_to_fate_crossroads.jpg", "走回故事起点的村口分岔路，清风中忽起几道淡淡的银灰水墨雾痕。"]
+      ["10", "万里除魔根 · 血煞魔窟一夜化净莲清泉", "10_eradicating_blood_sect_root.jpg", "B 线总祸根清算：万里之外魔道总坛在清光中无声化作净莲清泉。"],
+      ["11", "万宗断亲律自焚 · 铁碑绽桃枝，旧册化青蝶", "11_burning_sever_kinship_edicts.jpg", "C 线总祸根清算：入宗断亲碑开满桃枝，百年拘苗名册化蝶，白发仙人释怀拱手。"],
+      ["12", "点化故土龙脉 · 荒坡旧命印化十里长寿春", "12_blessing_village_earth_vein.jpg", "A 线总祸根清算：太初春意落谷，荒坡生泉开花、破屋化青瓦，抹除早衰旧命。"],
+      ["13", "踏落桃源故村 · 青石桃林与稻浪翻金", "13_village_reborn_paradise.jpg", "落回村口已是青石桃花新村，新天规春雨无缝换新颜。"]
     ]
   },
   {
-    name: "第三幕｜抚平三世旧梦 · 彻底释怀所有刀子（5 / 5 终版完成 ✅）",
+    name: "第三幕｜故土真糖 · 三线旧事一一兑现成圆满（7 / 7 实景回调 ✅）",
     items: [
-      ["E3_09", "风起时影 · 前作 A/B/C 三世旧梦浮现半空", "09_echoes_of_three_old_fates.jpg", "荒草孤碑、冷雨空路、白发独望云海的老去背影——三条旧死局残梦在风中浮现。"],
-      ["E3_10", "小禾微怔 · 莫名泛起一丝酸楚", "10_xiaohe_senses_old_sorrow.jpg", "「阿凡哥……为什么心里忽然空落落的，好像差点就要永远失去你了……」"],
-      ["E3_11", "拂袖散残梦 · 三世遗憾尽化漫天桃花萤火", "11_dispersing_old_dreams_into_petals.jpg", "「都是些早就作废的旧梦罢了。有我在，那些事，一辈子都不会发生。」"],
-      ["E3_12", "旧梦尽散 · 村口只余满目春风暖阳", "12_xiaohe_relieved_smile_sunlight.jpg", "「嗯！那些难过的梦，再也不会回来啦！」"],
-      ["E3_13", "故居新院 · 晚霞下热气腾腾的家常晚饭", "13_home_courtyard_dinner.jpg", "「不管走过多少九重天、看过多少东海日出，回到小院吃口热饭，还是最踏实呀。」"]
+      ["14", "桃花树下 · 乡亲安乐的烟火欢声", "14_xiaohe_happy_watching_villagers.jpg", "「嗯。往后的每一年，都会比今年更好。」"],
+      ["15", "青砖新院 · 白发老奶奶康健迎归，晴空晒青衣", "15_granny_healthy_reunion_courtyard.jpg", "A 线兑现①：精神矍铄的老奶奶迎归，晴空竹竿晒着素净青衣。"],
+      ["16", "村后山坡 · 满山桃花野花，再无荒冢孤碑", "16_back_hill_peach_blossoms_no_grave.jpg", "A 线兑现②：昔日旧命荒冢坡如今只余十里桃花与满坡野花。"],
+      ["17", "阳光村道 · 老奶奶笑着塞来红褐虎头布鞋", "17_tiger_shoes_blessing_lane.jpg", "B 线兑现：「听闻你们成了亲，老身连夜纳了这双虎头鞋！」「不早，过几年准用得上。」"],
+      ["18", "村口老树下 · 趁热掰开三个金黄大圆饼", "18_hot_flatbreads_under_old_tree.jpg", "C 线兑现：「不用留着路上吃啦——阿凡哥张嘴，咱们趁热现在就吃掉！」"],
+      ["19", "春风过旧路 · 满目晴空再无尘埃", "19_xiaohe_relieved_smile_sunlight.jpg", "「嗯！往后每次回来，都像今天这么开心！」"],
+      ["20", "故居新院 · 晚霞下热气腾腾的团圆晚饭", "20_home_courtyard_dinner.jpg", "「不管外面仙府有多大，回到自家小院吃口热饭，永远是最踏实的事。」"]
     ]
   },
   {
-    name: "第四幕｜月舟星河 · 万家灯火与三部曲大结局（3 / 3 终版完成 ✅）",
+    name: "第四幕｜万家灯火与月舟归家 · 衔接《特别番外篇》（4 / 4 终章 ✅）",
     items: [
-      ["E3_14", "告别故村 · 万家灯火升入夜空", "14_leaving_village_lantern_night.jpg", "夜幕降临重返云海，脚下故村亮起温暖安宁的万家灯火与点点天灯。"],
-      ["E3_15", "月舟泛星河 · 并肩放飞长明灯", "15_moon_boat_starry_river.jpg", "「阿凡哥，你说咱们这盏灯会飘到哪儿去呀？」「飘去明天，飘去往后的岁岁年年。」"],
-      ["E3_16", "三部曲大结局定格 · 执手笑看山河星海", "16_trilogy_grand_finale.jpg", "「阿凡哥，有你在真好呀。」——《爽！——仙凡有别，这一次我来制作真结局！》全系列圆满完结。"]
+      ["21", "辞别故村 · 万家灯火与祈福天灯相送", "21_leaving_village_lantern_night.jpg", "夜幕降临重返云海，乡亲们点起万家灯火与祈福天灯相送。"],
+      ["22", "月舟泛星河 · 并肩放飞长明灯", "22_moon_boat_starry_river.jpg", "「阿凡哥，你说咱们这盏灯会飘到哪儿去呀？」「飘去明天，飘去往后的岁岁年年。」"],
+      ["23", "星舟望归 · 虎头鞋入篮，远望九天仙府暖灯", "23_moon_boat_looking_toward_cloud_palace.jpg", "竹篮里妥帖收着虎头鞋，远方九天仙府暖灯迎归，完美衔接《特别番外篇》。"],
+      ["24", "三部曲大结局定格 · 执手笑看山河星海", "24_trilogy_grand_finale.jpg", "「阿凡哥，有你在真好呀。」——《爽！——仙凡有别，这一次我来制作真结局！》正篇圆满完结。"]
     ]
   }
 ];
@@ -103,7 +110,7 @@ function render() {
       const src = dir + fname;
       const c = document.createElement("div");
       c.className = "card";
-      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">${id} · ${mode === "bubble" ? "💬 带对话框成片" : "🎨 无字纯净原画"}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">E3_${id} · ${mode === "bubble" ? "💬 带对话框成片" : "🎨 无字纯净原画"}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
       c.querySelector("img").onclick = () => { lbImg.src = src; lb.classList.add("open"); };
       g.appendChild(c);
     }
