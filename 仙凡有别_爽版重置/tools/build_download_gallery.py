@@ -124,40 +124,52 @@ EPISODES = [
     },
     {
         "key": "ep3",
-        "title": "第三话：东海踏浪 · 拔除三世祸根与重返故村（24页电影级重塑完全版）",
+        "title": "新第三话：真·A / B / C 线各自重塑完全版（36页）",
         "anchor": "ep3",
-        "desc": "全 24 页带对话框成片 / 24 页无字原画（东海早膳踩浪 + 昆仑接雪折莲照影 + 万里除魔窟/百宗断亲碑绽桃枝/点化故土龙脉 + 老奶奶康健迎归/后山桃花无碑/红褐虎头鞋/村口热吃金黄圆饼 + 月舟携虎头鞋归返仙府）",
+        "desc": "全 36 页带对话框成片 / 34 张独特无字纯净原画（回归原版 A/B/C 三条平行分支：真·A 十年成约长成大人真嫁娶 14 页 + 真·B 烟火护妻虎头鞋踏春一指散邪修 11 页 + 真·C 雪夜弃剑十年重逢分吃三个圆饼 11 页）",
         "bubble_dir": "第三话/export_with_bubbles_1080x1620",
         "clean_dir": "第三话/export_ready_1080x1620",
         "script": "第三话/01_第三话完整分镜脚本.md",
         "html": "第三话/storyboard_preview_ep3.html",
-        "zip_bubble": "打包下载_ZIP/EP3_第三话_带对话框成片_24页.zip",
-        "zip_clean": "打包下载_ZIP/EP3_第三话_无字纯净原画_24页.zip",
+        "zip_bubble": "打包下载_ZIP/EP3_第三话_带对话框成片_36页.zip",
+        "zip_clean": "打包下载_ZIP/EP3_第三话_无字纯净原画_34页.zip",
         "labels": {
-            "01_departing_for_east_sea.jpg": "E3_01｜晨曦出发 · 携妻踏云赴东海",
-            "02_dragon_king_welcoming.jpg": "E3_02｜东海迎驾 · 龙王分波捧献仙果明珠",
-            "03_east_sea_sunrise_together.jpg": "E3_03｜金乌破晓 · 云礁并肩看海天一色",
-            "04_sunrise_breakfast_hair_tuck.jpg": "E3_04｜海礁早膳 · 桂花茶果与轻拢鬓发",
-            "05_wading_golden_waves_playful.jpg": "E3_05｜浅滩踩浪 · 赤足拎裙嬉水回眸",
-            "06_kunlun_catching_snowflakes.jpg": "E3_06｜雪落昆仑 · 暖风护身与掌心接雪",
-            "07_kunlun_snow_lotus_hairpin.jpg": "E3_07｜昆仑瑶池 · 飞雪玉池折温玉雪莲簪发",
-            "08_jade_spring_reflection.jpg": "E3_08｜瑶池照影 · 温泉雾气里俯身照花",
-            "09_thinking_of_home_village.jpg": "E3_09｜踏云归途 · 俯瞰故土炊烟起归心",
-            "10_eradicating_blood_sect_root.jpg": "E3_10｜万里除魔根 · 血煞魔窟一夜化净莲清泉",
-            "11_burning_sever_kinship_edicts.jpg": "E3_11｜万宗断亲律自焚 · 铁碑绽桃枝，旧册化青蝶",
-            "12_blessing_village_earth_vein.jpg": "E3_12｜点化故土龙脉 · 荒坡旧命印化十里长寿春",
-            "13_village_reborn_paradise.jpg": "E3_13｜踏落桃源故村 · 青石桃林与稻浪翻金",
-            "14_xiaohe_happy_watching_villagers.jpg": "E3_14｜桃花树下 · 乡亲安乐的烟火欢声",
-            "15_granny_healthy_reunion_courtyard.jpg": "E3_15｜青砖新院 · 白发老奶奶康健迎归，晴空晒青衣",
-            "16_back_hill_peach_blossoms_no_grave.jpg": "E3_16｜村后山坡 · 满山桃花野花，再无荒冢孤碑",
-            "17_tiger_shoes_blessing_lane.jpg": "E3_17｜阳光村道 · 老奶奶笑着塞来红褐虎头布鞋",
-            "18_hot_flatbreads_under_old_tree.jpg": "E3_18｜村口老树下 · 趁热掰开三个金黄大圆饼",
-            "19_xiaohe_relieved_smile_sunlight.jpg": "E3_19｜春风过旧路 · 满目晴空再无尘埃",
-            "20_home_courtyard_dinner.jpg": "E3_20｜故居新院 · 晚霞下热气腾腾的团圆晚饭",
-            "21_leaving_village_lantern_night.jpg": "E3_21｜辞别故村 · 万家灯火与祈福天灯相送",
-            "22_moon_boat_starry_river.jpg": "E3_22｜月舟泛星河 · 并肩放飞长明灯",
-            "23_moon_boat_looking_toward_cloud_palace.jpg": "E3_23｜星舟望归 · 虎头鞋入篮，远望九天仙府暖灯",
-            "24_trilogy_grand_finale.jpg": "E3_24｜三部曲大结局定格 · 执手笑看山河星海",
+            "01_A01_choice_A_highlight.jpg": "A01｜三选一界面 · 选 A 重来这一世",
+            "02_A02_sect_midnight_enlightenment.jpg": "A02｜宗门后山星泉 · 独辟蹊径悟大道",
+            "03_A03_first_return_eat_flatbreads.jpg": "A03｜数年后首次归乡 · 掰开热饼洗净病根",
+            "04_A04_spring_stream_companionship.jpg": "A04｜常归相伴 · 后山溪水与野花",
+            "05_A05_ten_years_adult_xiaohe.jpg": "A05｜十年光阴 · 她健康长成从容大人",
+            "06_A06_market_stroll_adult.jpg": "A06｜集市并肩采买 · 烟火人间最踏实",
+            "07_A07_courtyard_robes_promise.jpg": "A07｜小院叠衣定终生 · 雷散即十里红妆",
+            "08_A08_tribulation_peak_lightning.jpg": "A08｜孤峰绝顶 · 元婴九霄紫雷降临",
+            "09_A09_scattering_tribulation_clouds.jpg": "A09｜一指风散紫雷 · 撕碎红烛心魔幻象",
+            "10_A10_leaving_sect_freely.jpg": "A10｜挂印离山 · 晨风迎面奔向山脚",
+            "11_A11_village_wedding_lanterns.jpg": "A11｜十里红妆迎亲 · 繁盛故村满街祝福",
+            "12_A12_real_red_candle_chamber.jpg": "A12｜真实红烛新房 · 这次绝非四百载幻梦",
+            "13_A13_lifting_real_red_veil.jpg": "A13｜轻掀红盖头 · 眼眶含泪相触掌温",
+            "14_A14_ending_A_eternal_toast.jpg": "A14｜【真·分支 A 结局】十年成约，岁岁不孤",
+            "15_B01_choice_B_highlight.jpg": "B01｜三选一界面 · 选 B 留村不入仙门",
+            "16_B02_immortal_leaves_quiet_dao.jpg": "B02｜仙人乘云离去 · 稻风间自悟无声大道",
+            "17_B03_rice_paddy_cool_water.jpg": "B03｜金稻田埂 · 递上凉水与粗布手巾",
+            "18_B04_village_red_wedding.jpg": "B04｜乡邻祝福 · 堂堂正正小院拜天地",
+            "19_B05_courtyard_pregnancy_news.jpg": "B05｜廊下喜讯 · 开春添一副小碗筷",
+            "20_B06_holding_two_tiger_shoes.jpg": "B06｜饭桌灯下 · 捧起提前纳好的红褐虎头鞋",
+            "21_B07_evil_cultivator_at_gate.jpg": "B07｜宿命节点重临 · 红黑袍聚煞邪修闯门",
+            "22_B08_shielding_wife_inside_door.jpg": "B08｜拉门护妻 · 把小禾温柔留进暖屋",
+            "23_B09_one_finger_erases_evil.jpg": "B09｜院外一指 · 「吵着我娘子和孩子了。散吧。」",
+            "24_B10_safe_lantern_reunion.jpg": "B10｜安心回屋 · 灯火下热菜依旧等你洗手",
+            "25_B11_ending_B_tiger_shoes_spring.jpg": "B11｜【真·分支 B 结局】烟火护妻，小鞋踏春",
+            "26_C01_choice_C_highlight.jpg": "C01｜三选一界面 · 选 C 违心放手远行",
+            "27_C02_village_cruel_parting.jpg": "C02｜村口忍痛放手 · 孤身入冷冽山风",
+            "28_C03_snow_mountain_awakening.jpg": "C03｜封山第三年 · 雪夜弃剑丢牌另辟新道",
+            "29_C04_canyon_slay_evil_bless_home.jpg": "C04｜峡谷截杀邪修 · 顺手寄一缕太初春风回故村",
+            "30_C05_refusing_century_edict.jpg": "C05｜震碎百年名册 · 「不熬了，今天下山」",
+            "31_C06_prosperous_new_village.jpg": "C06｜十年后新村 · 青砖绿树安居乐业",
+            "32_C07_under_tree_floral_glimpse.jpg": "C07｜槐树砖墙拐角 · 一袭粉青春裙映入眼帘",
+            "33_C08_recognition_she_still_here.jpg": "C08｜眼底相认 · 就是健康长成大人的她",
+            "34_C09_confession_tearing_old_lie.jpg": "C09｜坦诚认错 · 捧出被捂热的旧铁饼",
+            "35_C10_three_flatbreads_stay_with_you.jpg": "C10｜三个热圆饼 · 「这回哪儿也不去，陪你吃完」",
+            "36_C11_ending_C_blooming_together.jpg": "C11｜【真·分支 C 结局】及时回头，不负今生",
         },
     },
     {
@@ -205,10 +217,13 @@ def build_zip(src_rel_dir, zip_rel_path):
 
 
 def main():
+    for old_ep3_zip in glob.glob(os.path.join(ZIP_DIR, "EP3_*.zip")):
+        os.remove(old_ep3_zip)
+
     lines = []
     lines.append("# 《爽！——仙凡有别，这一次我来制作真结局！》全系列完整图库与直接下载目录（正篇三话 + 特别番外篇）\n")
-    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话 / 第二话（27页完全版） / 第三话（24页电影级重塑完全版） / 特别番外篇（一家四口）** 完整分区，提供 **① 每话整包一键 ZIP 下载（共 8 个 ZIP，点一下直接下全套）** + **② 全 95 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
-    lines.append("> 所有导出图片均严格统一为 **`1080×1620` 标准 Web 基线 JPG（4:2:0）**，通过防画风偏移拼图审计与精确椭圆气泡零溢出校验。\n")
+    lines.append("> **告别一张张点进网页找图！** 本页已按 **第一话（28页） / 第二话（27页） / 新第三话·真 A/B/C 线各自重塑完全版（36页） / 特别番外篇（16页）** 完整分区，提供 **① 每话整包一键 ZIP 下载（共 8 个 ZIP，点一下直接下全套）** + **② 全 107 页在线高清图廊预览** + **③ 每张图的带字成片 & 无字纯净原画直链下载**。\n")
+    lines.append("> 所有导出图片均严格统一为 **`1080×1620` 标准 Web 基线 JPG（4:2:0）**，通过防画风偏移拼图审计与精确椭圆气泡零溢出校验；新第三话更是重新回归 `orig_refs/` 纯正黑色线稿、手绘排线与低饱和平涂赛璐璐画风。\n")
 
     lines.append("## 📦 一键整话打包下载总览（最省事，点击直接下载 `.zip`）\n")
     lines.append("| 分区 | 话数主题 | 💬 带对话框成片整包下载 | 🎨 无字纯净原画整包下载 | 完整分镜脚本 |")
@@ -231,7 +246,7 @@ def main():
     lines.append("### 🚀 快速导航")
     lines.append("- [👉 第一话分区：隐藏选项 D · 破旧仙门（28 页成片 / 26 页原画）](#ep1)")
     lines.append("- [👉 第二话分区：云端仙府 · 凤冠大婚与重塑仙规（27 页成片 / 27 页原画）](#ep2)")
-    lines.append("- [👉 第三话分区：东海踏浪 · 拔除三世祸根与重返故村（24 页成片 / 24 页原画）](#ep3)")
+    lines.append("- [👉 新第三话分区：真·A / B / C 线各自重塑完全版（36 页成片 / 34 张独特原画）](#ep3)")
     lines.append("- [👉 特别番外篇分区：小暖小寒三界寻礼记 · 一家四口高甜售后（16 页成片 / 16 页原画）](#extra)")
     lines.append("- [👉 命令行一行全量拉取本地（可选）](#cli)\n")
     lines.append("---\n")
@@ -281,7 +296,7 @@ def main():
         lines.append("---\n")
 
     lines.append("<a id=\"cli\"></a>\n")
-    lines.append("## 💻 进阶：一行命令把全系列 95 页成片全部拉到本地电脑\n")
+    lines.append("## 💻 进阶：一行命令把全系列 107 页成片全部拉到本地电脑\n")
     lines.append("```bash")
     lines.append(f"git clone -b {BRANCH} --single-branch https://github.com/{REPO}.git")
     lines.append("```\n")

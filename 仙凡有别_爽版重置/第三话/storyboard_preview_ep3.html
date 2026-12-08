@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《爽！——仙凡有别，这一次我来制作真结局！》第三话 · 24页电影级重塑完全版工作台</title>
+<title>《爽！——仙凡有别，这一次我来制作真结局！》新第三话 · 真·A / B / C 线完全重塑工作台</title>
 <style>
   :root { --bg:#121318; --card:#1b1d25; --line:#2c3040; --gold:#e7c88a; --text:#ece8df; --muted:#9ea3b4; }
   * { box-sizing:border-box; }
@@ -14,6 +14,8 @@
   .bar { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .btn { cursor:pointer; padding:8px 16px; border-radius:8px; border:1px solid #d9b974; background:rgba(255,255,255,0.06); color:#eee; font-weight:600; font-size:13px; }
   .btn.active { background:#a67c3b; color:#fff; }
+  .btn.route { border-color:#53648a; }
+  .btn.route.active { background:#354a75; border-color:#87a9ef; }
   .pill { font-size:12px; padding:5px 12px; border-radius:999px; background:#232735; border:1px solid #353b4f; color:var(--gold); }
   main { max-width:1360px; margin:0 auto; padding:24px; }
   h2 { margin:28px 0 14px; font-size:18px; color:var(--gold); border-left:3px solid var(--gold); padding-left:10px; }
@@ -31,15 +33,21 @@
 </head>
 <body>
 <header>
-  <h1>《爽！——仙凡有别，这一次我来制作真结局！》第三话：东海踏浪 · 拔除三世祸根与重返故村（24 / 24 电影级重塑完全版 ✅）</h1>
+  <h1>《爽！——仙凡有别，这一次我来制作真结局！》新第三话：真·A / B / C 线 各自重塑完全版（36 / 36 页 ✅）</h1>
   <div class="meta">
-    蜜月畅游扩写（东海龙王献果 · 海礁早膳 · 赤足踩浪 · 昆仑接雪 · 瑶池折莲照水）+ 全知全能男主于无声处拔除三处宿命源头（血煞魔窟化净莲 · 万宗断亲碑绽桃枝 · 故土龙脉生春）+ 故村 A/B/C 三线今世真糖兑现 + 月舟虎头鞋望归仙府！
+    回归原版村口 A / B / C 三大分支各自的时间线与主视角，每一线男主都在各自的处境里靠自己悟透心道、破除死局：
+    <b>真·分支 A（14页）</b>十年往返相伴、看小禾健康长成从容大人、吹散雷劫幻境真嫁娶；
+    <b>真·分支 B（11页）</b>辞仙务农成亲、捧虎头小鞋、一指散尽闯门聚煞邪修；
+    <b>真·分支 C（11页）</b>雪夜弃剑另辟大道、不熬百年、十年后于新村槐树下重逢并趁热分吃三个圆饼。
   </div>
   <div class="bar">
-    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（24页）</button>
-    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（24页）</button>
-    <span class="pill">分辨率：1080×1620（正篇三话 + 番外共 95 页成片）</span>
-    <span class="pill">导出目录：export_with_bubbles_1080x1620/ &amp; export_ready_1080x1620/</span>
+    <button id="btn-bub" class="btn active" onclick="setMode('bubble')">💬 显示带对话框成片版（36页）</button>
+    <button id="btn-raw" class="btn" onclick="setMode('clean')">🎨 切换无字纯净原画版（34张独特原画）</button>
+    <button id="r-all" class="btn route active" onclick="setRoute('all')">📚 全部三线（36页）</button>
+    <button id="r-A" class="btn route" onclick="setRoute('A')">🌸 分支 A（14页）</button>
+    <button id="r-B" class="btn route" onclick="setRoute('B')">🐯 分支 B（11页）</button>
+    <button id="r-C" class="btn route" onclick="setRoute('C')">🌾 分支 C（11页）</button>
+    <span class="pill">分辨率：1080×1620（全系列正篇三话 + 番外共 107 页成片）</span>
   </div>
 </header>
 <main id="app"></main>
@@ -47,70 +55,83 @@
 <script>
 const acts = [
   {
-    name: "第一幕｜东海踏浪 · 昆仑映雪（9 / 9 蜜月畅游扩写 ✅）",
+    route: "A",
+    name: "真·分支 A｜十年成约：她健康长成大人，红烛不是心魔（14 页 ✅）",
     items: [
-      ["01", "晨曦出发 · 携妻踏云赴东海", "01_departing_for_east_sea.jpg", "「阿凡哥，快走呀！听说东海的日出可亮啦！」"],
-      ["02", "东海迎驾 · 龙王分波捧献仙果明珠", "02_dragon_king_welcoming.jpg", "「茶果留下，你们退下罢。今天只陪她清清净净看场日出。」"],
-      ["03", "金乌破晓 · 云礁并肩看海天一色", "03_east_sea_sunrise_together.jpg", "「慢慢看。今天一整日的光景，都只归咱们俩。」"],
-      ["04", "海礁早膳 · 桂花茶果与轻拢鬓发", "04_sunrise_breakfast_hair_tuck.jpg", "「嘻嘻，这仙果甜丝丝的，比桂花糕还香呢！」「慢点吃，海风大，别沾着头发。」"],
-      ["05", "浅滩踩浪 · 赤足拎裙嬉水回眸", "05_wading_golden_waves_playful.jpg", "「阿凡哥接招！看你这身仙袍接不接得住东海的浪花！」"],
-      ["06", "雪落昆仑 · 暖风护身与掌心接雪", "06_kunlun_catching_snowflakes.jpg", "「咦？外头下这么大雪，站在你身旁居然一点都不冷！」"],
-      ["07", "昆仑瑶池 · 飞雪玉池折温玉雪莲簪发", "07_kunlun_snow_lotus_hairpin.jpg", "「这昆仑雪莲清清凉凉的，配你正好。」「嘿嘿……那我可要戴一辈子！」"],
-      ["08", "瑶池照影 · 温泉雾气里俯身照花", "08_jade_spring_reflection.jpg", "「阿凡哥你看水里的倒影，这雪莲是不是衬得我又好看两分呀？」"],
-      ["09", "踏云归途 · 俯瞰故土炊烟起归心", "09_thinking_of_home_village.jpg", "「阿凡哥……咱们许久没回老村子看看啦。顺路下去逛一逛，好不好？」"]
+      ["A01", "三选一界面 · 选 A 重来这一世", "01_A01_choice_A_highlight.jpg", "若是当年按原剧本选了 A，这一世你没打算做只会守死规矩的笨弟子。", "01_A01_choice_A_highlight.jpg"],
+      ["A02", "宗门后山星泉 · 独辟蹊径悟大道", "02_A02_sect_midnight_enlightenment.jpg", "白日听耗寿元的吐纳死法，入夜在松间星泉自己琢磨出真东西。"],
+      ["A03", "数年后首次归乡 · 掰开热饼洗净病根", "03_A03_first_return_eat_flatbreads.jpg", "「干粮凉了不好吃，趁热，咱俩现在就分着吃掉。」"],
+      ["A04", "常归相伴 · 后山溪水与野花", "04_A04_spring_stream_companionship.jpg", "「阿凡哥你看！今年后山的水好甜，连野花都开得比往年好看！」"],
+      ["A05", "十年光阴 · 她健康长成从容大人", "05_A05_ten_years_adult_xiaohe.jpg", "「阿凡哥，算着日子你也该回来了。今年院里的桃子熟得正好，茶也一直给你温在灶上呢。」"],
+      ["A06", "集市并肩采买 · 烟火人间最踏实", "06_A06_market_stroll_adult.jpg", "「挑点蜜饯带回去，省得你老忘了按时吃饭。」"],
+      ["A07", "小院叠衣定终生 · 雷散即十里红妆", "07_A07_courtyard_robes_promise.jpg", "「这些衣裳一年一件替你攒着——我知道你终究会走回我身边。」"],
+      ["A08", "孤峰绝顶 · 元婴九霄紫雷降临", "08_A08_tribulation_peak_lightning.jpg", "原本让金丹修士骨碎筋折的元婴九霄大劫轰然压下。"],
+      ["A09", "一指风散紫雷 · 撕碎红烛心魔幻象", "09_A09_scattering_tribulation_clouds.jpg", "「区区幻象，也配拿小禾来考我的道心？」"],
+      ["A10", "挂印离山 · 晨风迎面奔向山脚", "10_A10_leaving_sect_freely.jpg", "「陆、陆师叔竟一息破了元婴大劫……还把长老令挂回山门，转身下了山？！」"],
+      ["A11", "十里红妆迎亲 · 繁盛故村满街祝福", "11_A11_village_wedding_lanterns.jpg", "没有坍塌茅屋与荒碑，守了十年的小村正热闹挂起十里红妆。"],
+      ["A12", "真实红烛新房 · 这次绝非四百载幻梦", "12_A12_real_red_candle_chamber.jpg", "摇曳的红烛依旧，纤尘不染的新房依旧；只是这一回，手心是热的。"],
+      ["A13", "轻掀红盖头 · 眼眶含泪相触掌温", "13_A13_lifting_real_red_veil.jpg", "「阿凡哥……这次，真的不是我在做梦了吧？」「自己摸摸看，这双手是不是滚烫的。」"],
+      ["A14", "【真·分支 A 结局】十年成约，岁岁不孤", "14_A14_ending_A_eternal_toast.jpg", "既共连理，便把往后千万年的长生春色，也一并分她一半。"]
     ]
   },
   {
-    name: "第二幕｜全知全能 · 于无声处拔除三世总祸根（4 / 4 源头清算 ✅）",
+    route: "B",
+    name: "真·分支 B｜红尘烟火：虎头小鞋踏暖春，一指散尽闯门邪修（11 页 ✅）",
     items: [
-      ["10", "万里除魔根 · 血煞魔窟一夜化净莲清泉", "10_eradicating_blood_sect_root.jpg", "B 线总祸根清算：万里之外魔道总坛在清光中无声化作净莲清泉。"],
-      ["11", "万宗断亲律自焚 · 铁碑绽桃枝，旧册化青蝶", "11_burning_sever_kinship_edicts.jpg", "C 线总祸根清算：入宗断亲碑开满桃枝，百年拘苗名册化蝶，白发仙人释怀拱手。"],
-      ["12", "点化故土龙脉 · 荒坡旧命印化十里长寿春", "12_blessing_village_earth_vein.jpg", "A 线总祸根清算：太初春意落谷，荒坡生泉开花、破屋化青瓦，抹除早衰旧命。"],
-      ["13", "踏落桃源故村 · 青石桃林与稻浪翻金", "13_village_reborn_paradise.jpg", "落回村口已是青石桃花新村，新天规春雨无缝换新颜。"]
+      ["B01", "三选一界面 · 选 B 留村不入仙门", "15_B01_choice_B_highlight.jpg", "若选了 B，谁规定留在凡尘陪她过日子，便只能任人宰割？", "01_A01_choice_A_highlight.jpg"],
+      ["B02", "仙人乘云离去 · 稻风间自悟无声大道", "16_B02_immortal_leaves_quiet_dao.jpg", "白发仙人摇头乘云离去；可他从不懂，真正的道并不只在九天仙宫里。"],
+      ["B03", "金稻田埂 · 递上凉水与粗布手巾", "17_B03_rice_paddy_cool_water.jpg", "「有你在旁，种一辈子地也比做孤家仙人快活。」"],
+      ["B04", "乡邻祝福 · 堂堂正正小院拜天地", "18_B04_village_red_wedding.jpg", "岁岁年年，青梅竹马终成眷侣，在满村欢呼祝福里拜了天地。"],
+      ["B05", "廊下喜讯 · 开春添一副小碗筷", "19_B05_courtyard_pregnancy_news.jpg", "「等开春雪化时，家里……就得添一副小碗筷啦！」"],
+      ["B06", "饭桌灯下 · 捧起提前纳好的红褐虎头鞋", "20_B06_holding_two_tiger_shoes.jpg", "「不早，一点都不早。有我在，孩子一定平平安安穿上它。」"],
+      ["B07", "宿命节点重临 · 红黑袍聚煞邪修闯门", "21_B07_evil_cultivator_at_gate.jpg", "「咦？！这凡村里居然藏着有灵根的苗子？！刚好补全老夫道基！」"],
+      ["B08", "拉门护妻 · 把小禾温柔留进暖屋", "22_B08_shielding_wife_inside_door.jpg", "「没事，外头来只伤了腿的野狼嚎叫。你在屋里看好灶上的汤和虎头鞋，我去去就回。」"],
+      ["B09", "院外一指 · 「吵着我娘子和孩子了。散吧。」", "23_B09_one_finger_erases_evil.jpg", "没有黑屏溅血，没有悲鸣；区区邪修，在你农耕烟火悟成的大道前一指便散。"],
+      ["B10", "安心回屋 · 灯火下热菜依旧等你洗手", "24_B10_safe_lantern_reunion.jpg", "「吓死我了，我还当真有坏人呢……菜都还热着，快洗手吃饭吧！」"],
+      ["B11", "【真·分支 B 结局】烟火护妻，小鞋踏春", "25_B11_ending_B_tiger_shoes_spring.jpg", "那双差点没机会穿上的虎头小鞋，终于干干净净踏进了暖春里。"]
     ]
   },
   {
-    name: "第三幕｜故土真糖 · 三线旧事一一兑现成圆满（7 / 7 实景回调 ✅）",
+    route: "C",
+    name: "真·分支 C｜破执百年：雪夜弃剑早归，故村大树下再吃三个饼（11 页 ✅）",
     items: [
-      ["14", "桃花树下 · 乡亲安乐的烟火欢声", "14_xiaohe_happy_watching_villagers.jpg", "「嗯。往后的每一年，都会比今年更好。」"],
-      ["15", "青砖新院 · 白发老奶奶康健迎归，晴空晒青衣", "15_granny_healthy_reunion_courtyard.jpg", "A 线兑现①：精神矍铄的老奶奶迎归，晴空竹竿晒着素净青衣。"],
-      ["16", "村后山坡 · 满山桃花野花，再无荒冢孤碑", "16_back_hill_peach_blossoms_no_grave.jpg", "A 线兑现②：昔日旧命荒冢坡如今只余十里桃花与满坡野花。"],
-      ["17", "阳光村道 · 老奶奶笑着塞来红褐虎头布鞋", "17_tiger_shoes_blessing_lane.jpg", "B 线兑现：「听闻你们成了亲，老身连夜纳了这双虎头鞋！」「不早，过几年准用得上。」"],
-      ["18", "村口老树下 · 趁热掰开三个金黄大圆饼", "18_hot_flatbreads_under_old_tree.jpg", "C 线兑现：「不用留着路上吃啦——阿凡哥张嘴，咱们趁热现在就吃掉！」"],
-      ["19", "春风过旧路 · 满目晴空再无尘埃", "19_xiaohe_relieved_smile_sunlight.jpg", "「嗯！往后每次回来，都像今天这么开心！」"],
-      ["20", "故居新院 · 晚霞下热气腾腾的团圆晚饭", "20_home_courtyard_dinner.jpg", "「不管外面仙府有多大，回到自家小院吃口热饭，永远是最踏实的事。」"]
-    ]
-  },
-  {
-    name: "第四幕｜万家灯火与月舟归家 · 衔接《特别番外篇》（4 / 4 终章 ✅）",
-    items: [
-      ["21", "辞别故村 · 万家灯火与祈福天灯相送", "21_leaving_village_lantern_night.jpg", "夜幕降临重返云海，乡亲们点起万家灯火与祈福天灯相送。"],
-      ["22", "月舟泛星河 · 并肩放飞长明灯", "22_moon_boat_starry_river.jpg", "「阿凡哥，你说咱们这盏灯会飘到哪儿去呀？」「飘去明天，飘去往后的岁岁年年。」"],
-      ["23", "星舟望归 · 虎头鞋入篮，远望九天仙府暖灯", "23_moon_boat_looking_toward_cloud_palace.jpg", "竹篮里妥帖收着虎头鞋，远方九天仙府暖灯迎归，完美衔接《特别番外篇》。"],
-      ["24", "三部曲大结局定格 · 执手笑看山河星海", "24_trilogy_grand_finale.jpg", "「阿凡哥，有你在真好呀。」——《爽！——仙凡有别，这一次我来制作真结局！》正篇圆满完结。"]
+      ["C01", "三选一界面 · 选 C 违心放手远行", "26_C01_choice_C_highlight.jpg", "当年怕拖累她故意说出狠话；这一次，你还会枯熬一百年再回来吗？", "01_A01_choice_A_highlight.jpg"],
+      ["C02", "村口忍痛放手 · 孤身入冷冽山风", "27_C02_village_cruel_parting.jpg", "「……我知道了，阿凡哥。仙凡有别，是我高攀了。祝阿凡哥……仙途坦荡。」"],
+      ["C03", "封山第三年 · 雪夜弃剑丢牌另辟新道", "28_C03_snow_mountain_awakening.jpg", "把挚爱故人都熬成白骨的破剑诀，不练也罢。你丢开铁牌，雪夜另辟大道。"],
+      ["C04", "峡谷截杀邪修 · 顺手寄一缕太初春风回故村", "29_C04_canyon_slay_evil_bless_home.jpg", "隔空一指化散魔雾，再顺手拂出一缕太初春意落入远山小村，保村风调雨顺。"],
+      ["C05", "震碎百年名册 · 「不熬了，今天下山」", "30_C05_refusing_century_edict.jpg", "宗门长老仍要你苦熬九十载再测灵；你轻轻一抖，死板名册化作金蝶飞向门外。"],
+      ["C06", "十年后新村 · 青砖绿树安居乐业", "31_C06_prosperous_new_village.jpg", "没有一百年，不过十年光景；在你暗中春风润泽下，当年的穷村早已换了新颜。"],
+      ["C07", "槐树砖墙拐角 · 一袭粉青春裙映入眼帘", "32_C07_under_tree_floral_glimpse.jpg", "走到当年常歇脚的大树下，拐角忽然走出一位穿粉青春裙的姑娘。"],
+      ["C08", "眼底相认 · 就是健康长成大人的她", "33_C08_recognition_she_still_here.jpg", "「你……怎么回来了？当年不是说仙凡有别，咱们不是一个世界的人么？」"],
+      ["C09", "坦诚认错 · 捧出被捂热的旧铁饼", "34_C09_confession_tearing_old_lie.jpg", "「当年耍傻说胡话，是我眼拙心笨。在山顶想了十年，最想吃的，还是你烙的饼。」"],
+      ["C10", "三个热圆饼 · 「这回哪儿也不去，陪你吃完」", "35_C10_three_flatbreads_stay_with_you.jpg", "「阿凡哥，这回，还要‘留着路上吃’吗？」「不留路上吃了，坐下来陪你一块儿吃完。」"],
+      ["C11", "【真·分支 C 结局】及时回头，不负今生", "36_C11_ending_C_blooming_together.jpg", "所谓仙途大道，若能及时回头牵住这双手，本就不必等一百年。"]
     ]
   }
 ];
 
 let mode = "bubble";
+let activeRoute = "all";
 const app = document.getElementById("app");
 const lb = document.getElementById("lb");
 const lbImg = document.getElementById("lb-img");
 
 function render() {
   app.innerHTML = "";
-  const dir = mode === "bubble" ? "export_with_bubbles_1080x1620/" : "export_ready_1080x1620/";
   for (const act of acts) {
+    if (activeRoute !== "all" && act.route !== activeRoute) continue;
     const h = document.createElement("h2");
     h.textContent = act.name;
     app.appendChild(h);
     const g = document.createElement("div");
     g.className = "grid";
-    for (const [id, title, fname, desc] of act.items) {
-      const src = dir + fname;
+    for (const [id, title, fname, desc, cleanFallback] of act.items) {
+      const actualName = (mode === "clean" && cleanFallback) ? cleanFallback : fname;
+      const src = (mode === "bubble" ? "export_with_bubbles_1080x1620/" : "export_ready_1080x1620/") + actualName;
+      const badge = mode === "bubble" ? "💬 带对话框成片" : (cleanFallback && cleanFallback !== fname ? "🎨 共同起点无字原画" : "🎨 无字纯净原画");
       const c = document.createElement("div");
       c.className = "card";
-      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">E3_${id} · ${mode === "bubble" ? "💬 带对话框成片" : "🎨 无字纯净原画"}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
+      c.innerHTML = `<img src="${src}" alt="${id}" /><div class="info"><span class="tag">${id} · ${badge}</span><div class="title">${title}</div><div class="script">${desc}</div></div>`;
       c.querySelector("img").onclick = () => { lbImg.src = src; lb.classList.add("open"); };
       g.appendChild(c);
     }
@@ -122,6 +143,14 @@ function setMode(m) {
   mode = m;
   document.getElementById("btn-bub").classList.toggle("active", m === "bubble");
   document.getElementById("btn-raw").classList.toggle("active", m === "clean");
+  render();
+}
+
+function setRoute(r) {
+  activeRoute = r;
+  for (const key of ["all", "A", "B", "C"]) {
+    document.getElementById("r-" + key).classList.toggle("active", key === r);
+  }
   render();
 }
 render();
