@@ -18,7 +18,7 @@
 | `D08_红黑袍邪修母版` | 邪修身份锚 |
 | `D09_旧仙门建筑母版` | 仙门红柱灰瓦建筑锚 |
 | `D10_九霄雷劫母版` | 雷劫色调构图锚 |
-| `D11_村落田园全景母版` | **全局画风锚**：线条/平涂/色调/背景画法，凡出图必挂 |
+| `D11_村落田园全景母版` | **全局画风锚**：线条/光影/色彩层次/背景画法，凡出图必挂 |
 
 **使用规则**：
 1. 每次生成挂 **3–5 张**母版，且**分工明确**：身份 1–2 张＋风格 1 张＋场景/道具 1–2 张。参考图超过 5 张会互相稀释（业界共识）。
@@ -29,12 +29,12 @@
 
 **【STYLE ANCHOR｜风格锚点块】**（逐字复用，同义词替换都会导致线条粗细/平涂厚涂随机切换）
 ```
-STYLE ANCHOR (verbatim, never deviate): drawn exactly like the reference frames — a SIMPLE FLAT 2D TV-ANIME style: thin uniform dark outlines, FLAT color fills with at most ONE simple shadow tone, subtle hand-drawn hatching on cheek blush, low-saturation muted warm palette, matte surfaces; NO painterly gradients, NO thick airbrushing, NO bloom or glow, NOT guofeng painterly illustration, NOT game splash art, NOT dense realistic embroidery (gold trims are simple flat line patterns), soft simple flat painted backgrounds.
+STYLE ANCHOR (verbatim, never deviate): drawn exactly like the original animation frames — clean translucent hand-drawn guofeng comic (清透手绘淡彩国漫): sharp confident dark line art of varying weight; delicate fine pen hatching on fabric folds, hair strands, grass and cheek blush; colors laid in THIN translucent watercolor-like washes — fresh, matte, breathable, light-handed, softly layered, with gentle airbrushed gradient shading and soft-edged shadow shapes; muted natural palette (cream, navy-grey, grass green, warm brown, misty grey-green, soft crimson) with gentle warm-cool light contrast and clear depth layering (crisp fg figure, softer painterly hazy bg); soft matte skin, thin rose-pink slanted hatch-line blush. The paint must look THIN and LIGHT like watercolor over clean line art. NEVER thick oily impasto paint, NEVER heavy half-opaque acrylic brushwork (半厚涂), NEVER dense saturated deep-dark color blocks, NEVER flat lifeless plain fills without shading, NEVER chibi or big-head cute style, NEVER 3D game CG or glossy plastic sheen; gold trims and ornaments = light thin gold lines with soft sheen, moderate detail, NEVER dense realistic metal embroidery, NEVER heavy gold paint.
 ```
 
 **【CHARACTER LOCK｜角色锁块】**（小禾出镜时逐字复用）
 ```
-CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT squeezed tiny on a wide round face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the RIGHT side of the image; cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; gold trims on any gown = simple flat line patterns only; no text, no bubbles, no watermark.
+CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT squeezed tiny on a wide round face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the RIGHT side of the image; cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; gold trims on any gown = elegant painted gold with soft sheen, moderate detail; no text, no bubbles, no watermark.
 ```
 
 **【场景块】**：每镜唯一允许变化的部分——镜头（远/中/近/特写）＋动作＋场景＋情绪。一次只改 **一个大变量**（见四）。
@@ -50,8 +50,8 @@ CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT 
 
 **质检 8 项**（任一不过＝修复或重绘）：
 0. 画幅＝2:3 竖版（identify 核对尺寸，宽:高＝2:3）
-1. 画风＝细黑线＋平涂＋排线腮红（无厚涂/油光）
-2. 眼＝深琥珀棕半睁（无金黄大圆眼）
+1. 画风＝清透手绘淡彩：线稿＋薄涂透明色＋排线细节＋柔和光影＋景深层次（禁厚涂/半厚涂油彩、禁寡淡简笔平涂、禁3D油光）
+2. 眼＝深棕近黑半睁（无金黄大圆眼）
 3. 腮红＝粉斜线（无白划痕）
 4. 眉心＝村装干净（莲纹仅仙装）
 5. 辫＝画面右侧一条＋红绳（无双辫/跳边）
