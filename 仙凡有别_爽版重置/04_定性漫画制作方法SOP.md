@@ -34,7 +34,7 @@ STYLE ANCHOR (verbatim, never deviate): drawn exactly like the original animatio
 
 **【CHARACTER LOCK｜角色锁块】**（小禾出镜时逐字复用）
 ```
-CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT squeezed tiny on a wide round face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the RIGHT side of the image; cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; gold trims on any gown = elegant painted gold with soft sheen, moderate detail; no text, no bubbles, no watermark.
+CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT squeezed tiny on a wide round face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the LEFT side of the image (her right shoulder, exactly like the original frames); cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; gold trims on any gown = elegant painted gold with soft sheen, moderate detail; no text, no bubbles, no watermark.
 ```
 
 **【场景块】**：每镜唯一允许变化的部分——镜头（远/中/近/特写）＋动作＋场景＋情绪。一次只改 **一个大变量**（见四）。
@@ -54,7 +54,7 @@ CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT 
 2. 眼＝深棕近黑半睁（无金黄大圆眼）
 3. 腮红＝粉斜线（无白划痕）
 4. 眉心＝村装干净（莲纹仅仙装）
-5. 辫＝画面右侧一条＋红绳（无双辫/跳边）
+5. 辫＝画面左侧（她右肩）一条＋红绳（无双辫/跳边）——以原片帧为准
 6. 手＝五指自然；干粮＝恰好三个
 7. 纯净＝无文字气泡水印
 8. 色调＝与母版直方图接近（锁色后）
