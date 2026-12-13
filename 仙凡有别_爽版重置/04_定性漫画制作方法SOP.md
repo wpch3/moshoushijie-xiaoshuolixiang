@@ -29,12 +29,12 @@
 
 **【STYLE ANCHOR｜风格锚点块】**（逐字复用，同义词替换都会导致线条粗细/平涂厚涂随机切换）
 ```
-STYLE ANCHOR (verbatim, never deviate): drawn in the exact art style of the reference frames — thin uniform dark outlines, flat cel-shaded colors with subtle hand-drawn hatching on clothing folds and cheek blush, low-saturation muted warm palette, matte surfaces with NO glossy highlights, NO thick painterly airbrushing, soft simple painted backgrounds, 2D anime illustration.
+STYLE ANCHOR (verbatim, never deviate): drawn exactly like the reference frames — a SIMPLE FLAT 2D TV-ANIME style: thin uniform dark outlines, FLAT color fills with at most ONE simple shadow tone, subtle hand-drawn hatching on cheek blush, low-saturation muted warm palette, matte surfaces; NO painterly gradients, NO thick airbrushing, NO bloom or glow, NOT guofeng painterly illustration, NOT game splash art, NOT dense realistic embroidery (gold trims are simple flat line patterns), soft simple flat painted backgrounds.
 ```
 
 **【CHARACTER LOCK｜角色锁块】**（小禾出镜时逐字复用）
 ```
-CHARACTER LOCK (verbatim, never deviate): oval face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the RIGHT side of the image; cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; no text, no bubbles, no watermark.
+CHARACTER LOCK (verbatim, never deviate): oval face slightly LONG, features NOT squeezed tiny on a wide round face; DEEP DARK BROWN irises almost black like dark chocolate, straight upper eyelid, gentle half-lidded look, one tiny highlight per eye, NEVER amber, NEVER orange, NEVER yellow, NEVER light brown, never big round eyes; cheek blush only as thin translucent rose-pink slanted lines, never white scratch marks; small nose and mouth; dark grey-brown hair with soft bangs, ONE thick side braid with red tie always on the RIGHT side of the image; cream cross-collar top with center V opening and two pairs of crossed fabric ties, navy pleated long skirt, red waist sash, grey cloth pouch; no forehead mark in village outfit; five natural fingers on every hand; exactly THREE golden round flatbreads whenever flatbreads appear; gold trims on any gown = simple flat line patterns only; no text, no bubbles, no watermark.
 ```
 
 **【场景块】**：每镜唯一允许变化的部分——镜头（远/中/近/特写）＋动作＋场景＋情绪。一次只改 **一个大变量**（见四）。
